@@ -433,7 +433,13 @@ form.addEventListener('submit',async function(event){
     if(!response.ok){
       throw new Error(result.error || t('generic'));
     }
-
+if(typeof window.fbq === 'function'){
+  try{
+    window.fbq('track', 'Lead');
+  }catch(pixelError){
+    console.warn('Meta Pixel Lead error:', pixelError);
+  }
+}
     localStorage.removeItem('boisroyal_cart');
     cart=[];
 
@@ -473,5 +479,6 @@ window.addEventListener('boisroyal:languageChanged',event=>{
 
 applyTranslations();
 </script>
+<script src="cookie-consent.js"></script>
 </body>
 </html>
