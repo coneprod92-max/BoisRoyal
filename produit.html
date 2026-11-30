@@ -481,6 +481,7 @@
         <option value="es">🇪🇸 Español</option>
         <option value="nl">🇳🇱 Nederlands</option>
         <option value="cs">🇨🇿 Čeština</option>
+        <option value="sk">🇸🇰 Slovenčina</option>
       </select>
 
       <a href="devis.html" class="cart-link" data-page-text="cart">Mon panier</a>
@@ -962,6 +963,55 @@
         reviewError: "Hodnocení nyní nelze odeslat. Zkuste to prosím později.",
         unit: "Jednotka", quotePrice: "Cena na vyžádání",
         categoryWood: "Palivové dřevo", categoryCharcoal: "Dřevěné uhlí"
+      },
+      sk: {
+        deliveryTop: "Doručenie v Európe podľa miesta určenia",
+        home: "Domov", catalogue: "Katalóg", cart: "Môj košík",
+        loading: "Načítava sa produkt…",
+        availability: "✓ Pred potvrdením si overte dostupnosť",
+        addCart: "Pridať do košíka", askQuote: "Požiadať o cenovú ponuku →",
+        trust1: "✓ Transparentné informácie o produkte",
+        trust2: "✓ Cena dopravy sa potvrdí pred dokončením objednávky",
+        trust3: "✓ Podpora pri vašej objednávke",
+        reviewsTitle: "Zákaznícke recenzie",
+        reviewsIntro: "Prečítajte si skúsenosti zákazníkov, ktorí dostali tento produkt. Každú recenziu náš tím pred zverejnením overí a schváli.",
+        reviewsLoading: "Načítavajú sa recenzie…",
+        reviewFormTitle: "Kúpili ste si tento produkt?",
+        reviewFormIntro: "Podeľte sa o svoju skúsenosť. Recenziu môžete odoslať až po doručení objednávky. Číslo objednávky a e-mailová adresa nám pomôžu overiť váš nákup.",
+        orderLabel: "Číslo objednávky *",
+        orderPlaceholder: "Napr. BR-2026-0001",
+        emailLabel: "E-mail použitý pri objednávke *",
+        emailPlaceholder: "Vaša e-mailová adresa",
+        ratingLabel: "Vaše hodnotenie *", chooseRating: "Vyberte hodnotenie",
+        excellent: "★★★★★ — Vynikajúce", veryGood: "★★★★☆ — Veľmi dobré",
+        good: "★★★☆☆ — Dobré", average: "★★☆☆☆ — Priemerné",
+        disappointing: "★☆☆☆☆ — Sklamanie",
+        commentLabel: "Váš komentár (nepovinné)",
+        commentPlaceholder: "Opíšte nám svoju skúsenosť s týmto produktom…",
+        reviewNote: "Vaša recenzia bude odoslaná nášmu tímu na kontrolu. Verejne sa zobrazí až po schválení.",
+        sendReview: "Odoslať recenziu",
+        questionTitle: "Máte otázku o tomto produkte?",
+        questionText: "Kontaktujte náš tím a získajte ďalšie informácie o balení, dostupnosti a podmienkach doručenia.",
+        notFound: "Produkt sa nenašiel",
+        notAvailable: "Tento produkt už nemusí byť dostupný.",
+        backCatalog: "Späť do katalógu",
+        footerDescription: "Vybrané palivové drevo a drevené uhlie.",
+        rights: "Všetky práva vyhradené.",
+        noReviewsCount: "Zatiaľ nebola zverejnená žiadna recenzia",
+        noReviews: "K tomuto produktu zatiaľ nebola zverejnená žiadna zákaznícka recenzia. Po doručení sa podeľte o svoju skúsenosť ako prví.",
+        reviewLoadError: "Recenzie sa momentálne nedajú načítať.",
+        reviewCount: n => `Počet zákazníckych recenzií: ${n}`,
+        requiredFields: "Vyplňte, prosím, všetky povinné polia.",
+        invalidRating: "Vyberte platné hodnotenie.",
+        longComment: "Váš komentár presahuje 1 000 znakov.",
+        sending: "Odosiela sa…",
+        reviewSuccess: "Ďakujeme za vašu recenziu! Váš nákup bol overený a recenzia bola odoslaná nášmu tímu. Zobrazí sa po schválení.",
+        duplicate: "K tomuto produktu už bola odoslaná recenzia s touto objednávkou.",
+        orderError: "Objednávka sa nenašla, e-mailová adresa je nesprávna alebo doručenie ešte nebolo potvrdené. Skontrolujte svoje údaje.",
+        productOrderError: "Tento produkt nie je uvedený v zadanej objednávke.",
+        reviewError: "Recenziu sa momentálne nepodarilo odoslať. Skúste to, prosím, neskôr.",
+        unit: "Jednotka", quotePrice: "Cena na vyžiadanie",
+        categoryWood: "Palivové drevo", categoryCharcoal: "Drevené uhlie"
       }
     };
 
@@ -983,8 +1033,31 @@
 
       return typeof value === "function" ? value(...args) : value;
     }
+async function applyProductDescription() {
+  if (!currentProduct) return;
 
+  const language = getLanguage();
+  const source = String(currentProduct.description || "").trim();
+
+  let description = pt("questionText");
+
+  if (source) {
+    description = source;
+
+    if (language !== "fr" && window.BoisRoyalI18n?.translateText) {
+      description = await window.BoisRoyalI18n.translateText(
+        source,
+        language
+      );
+    }
+  }
+
+  if (language !== getLanguage()) return;
+
+  document.getElementById("productDescription").textContent = description;
+}
     function applyPageTranslations() {
+      applyProductDescription();
       document.documentElement.lang = getLanguage();
 
       document.querySelectorAll("[data-page-text]").forEach(element => {
@@ -1077,7 +1150,7 @@
 
       const locales = {
         fr: "fr-FR", en: "en-GB", de: "de-DE",
-        es: "es-ES", nl: "nl-NL", cs: "cs-CZ"
+        es: "es-ES", nl: "nl-NL", cs: "cs-CZ", sk: "sk-SK"
       };
 
       return new Intl.NumberFormat(locales[getLanguage()], {
@@ -1253,7 +1326,7 @@
 
       const locales = {
         fr: "fr-FR", en: "en-GB", de: "de-DE",
-        es: "es-ES", nl: "nl-NL", cs: "cs-CZ"
+        es: "es-ES", nl: "nl-NL", cs: "cs-CZ", sk: "sk-SK"
       };
 
       return new Intl.DateTimeFormat(locales[getLanguage()], {
@@ -1504,8 +1577,7 @@
         document.getElementById("breadcrumbName").textContent = data.name;
         document.getElementById("productCategory").textContent = category(data);
 
-        document.getElementById("productDescription").textContent =
-          data.description || pt("questionText");
+        await applyProductDescription();
 
         document.getElementById("productPrice").textContent = money(data.price);
         document.getElementById("productUnit").textContent = data.unit || pt("unit");

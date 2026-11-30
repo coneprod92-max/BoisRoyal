@@ -1664,7 +1664,7 @@
         return;
       }
 
-      grid.innerHTML=list.map(p=>{
+      grid.innerHTML=list.map((p,index)=>{
         const detailUrl="produit.html?slug="+encodeURIComponent(p.slug||"");
 
         return `<article class="product-card">
@@ -1677,7 +1677,7 @@
           <div class="product-body">
             <span class="product-type">${category(p)==="charbon"?tr("products.fuel","Combustible"):tr("products.wood","Bois de chauffage")}</span>
             <h3><a href="${esc(detailUrl)}">${esc(p.name)}</a></h3>
-            <p class="product-desc">${esc(p.description||"Contactez-nous pour plus de détails sur ce produit.")}</p>
+            <p class="product-desc" data-product-index="${index}">${esc(p.description||"Contactez-nous pour plus de détails sur ce produit.")}</p>
             <a class="product-detail" href="${esc(detailUrl)}">${tr("products.view","Voir la fiche produit")} →</a>
             <div class="product-bottom">
               <div class="price">${money(p.price)}<span class="unit">${esc(p.unit||"unité")}</span></div>
@@ -1685,10 +1685,32 @@
             </div>
           </div>
         </article>`;
-      }).join("");
+            }).join("");
+
+      const language = i18n?.getLanguage?.() || "fr";
+
+      if (language !== "fr" && i18n?.translateText) {
+        (async () => {
+          for (let index = 0; index < list.length; index++) {
+            const product = list[index];
+            const source = product.description ||
+              "Contactez-nous pour plus de détails sur ce produit.";
+
+            const translated = await i18n.translateText(source, language);
+
+            if ((i18n.getLanguage?.() || "fr") !== language) return;
+
+            const element = grid.querySelector(
+              `[data-product-index="${index}"]`
+            );
+
+            if (element) element.textContent = translated;
+          }
+        })();
+      }
+
       applyHomeTranslations();
     }
-
     async function loadProducts(){
       const grid=document.getElementById("productGrid");
       const errorBox=document.getElementById("catalogError");
