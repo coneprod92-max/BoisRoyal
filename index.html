@@ -1071,13 +1071,14 @@
         </span>
       </a>
 
-      <select class="language-select" data-language-selector aria-label="Langue">
+      <select class="language-select" data-language-selector data-i18n-aria-label="language.label" aria-label="Langue">
         <option value="fr">🇫🇷 Français</option>
         <option value="en">🇬🇧 English</option>
         <option value="de">🇩🇪 Deutsch</option>
         <option value="es">🇪🇸 Español</option>
         <option value="nl">🇳🇱 Nederlands</option>
         <option value="cs">🇨🇿 Čeština</option>
+        <option value="sk">🇸🇰 Slovenčina</option>
       </select>
 
       <nav class="nav-links">
@@ -1167,7 +1168,7 @@
             <h2 data-i18n="products.title">Nos produits</h2>
             <p>Ajoutez vos articles au panier. Les frais de livraison seront confirmés séparément.</p>
           </div>
-          <input class="search" id="productSearch" type="search" placeholder="Rechercher un produit…" aria-label="Rechercher un produit">
+          <input class="search" id="productSearch" type="search" placeholder="Rechercher un produit…" data-home-placeholder="Rechercher un produit…" aria-label="Rechercher un produit">
         </div>
 
         <div class="filters">
@@ -1349,7 +1350,7 @@
   </footer>
 
   <div class="mobile-cart">
-    <button type="button" onclick="openCart()">Voir mon panier · <span id="mobileCartCount">0</span> article(s)</button>
+    <button type="button" onclick="openCart()"><span id="mobileCartLabel">Voir mon panier · </span><span id="mobileCartCount">0</span><span id="mobileCartSuffix"> article(s)</span></button>
   </div>
 
   <div id="homeReviewModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(20,12,8,.78);padding:20px;overflow-y:auto;align-items:center;justify-content:center" onclick="if(event.target===this)closeHomeReviewModal()">
@@ -1409,6 +1410,178 @@
 
   <script>
     "use strict";
+
+    const HOME_TRANSLATIONS = {
+      "⌖ Livraison en Europe": {en:"⌖ Delivery in Europe",de:"⌖ Lieferung in Europa",es:"⌖ Entrega en Europa",nl:"⌖ Levering in Europa",cs:"⌖ Doručení v Evropě",sk:"⌖ Doručenie v Európe"},
+      "selon destination": {en:"depending on destination",de:"je nach Zielort",es:"según el destino",nl:"afhankelijk van bestemming",cs:"podle cílového místa",sk:"podľa cieľového miesta"},
+      "✦ Sélection & traçabilité fournisseurs": {en:"✦ Supplier selection & traceability",de:"✦ Lieferantenauswahl & Rückverfolgbarkeit",es:"✦ Selección y trazabilidad de proveedores",nl:"✦ Leveranciersselectie & traceerbaarheid",cs:"✦ Výběr dodavatelů a sledovatelnost",sk:"✦ Výber dodávateľov a sledovateľnosť"},
+      "Chargement du catalogue…": {en:"Loading catalogue…",de:"Katalog wird geladen…",es:"Cargando catálogo…",nl:"Catalogus laden…",cs:"Načítání katalogu…",sk:"Načítava sa katalóg…"},
+      "Le catalogue ne peut pas être chargé pour le moment. Merci de réessayer dans quelques instants ou de nous contacter.": {en:"The catalogue cannot be loaded right now. Please try again shortly or contact us.",de:"Der Katalog kann derzeit nicht geladen werden. Bitte versuchen Sie es später erneut oder kontaktieren Sie uns.",es:"El catálogo no se puede cargar en este momento. Inténtalo de nuevo dentro de unos instantes o contacta con nosotros.",nl:"De catalogus kan momenteel niet worden geladen. Probeer het straks opnieuw of neem contact met ons op.",cs:"Katalog momentálně nelze načíst. Zkuste to prosím za chvíli znovu nebo nás kontaktujte.",sk:"Katalóg sa momentálne nedá načítať. Skúste to, prosím, o chvíľu znova alebo nás kontaktujte."},
+      "Rechercher un produit…": {en:"Search for a product…",de:"Produkt suchen…",es:"Buscar un producto…",nl:"Een product zoeken…",cs:"Hledat produkt…",sk:"Hľadať produkt…"},
+      "La chaleur naturelle": {en:"Natural warmth",de:"Natürliche Wärme",es:"Calor natural",nl:"Natuurlijke warmte",cs:"Přirozené teplo",sk:"Prirodzené teplo"},
+      "Comment commander": {en:"How to order",de:"So bestellen Sie",es:"Cómo hacer un pedido",nl:"Hoe bestellen",cs:"Jak objednat",sk:"Ako objednať"},
+      "Le goût des belles matières": {en:"The beauty of natural materials",de:"Die Schönheit natürlicher Materialien",es:"La belleza de los materiales naturales",nl:"De schoonheid van natuurlijke materialen",cs:"Krása přírodních materiálů",sk:"Krása prírodných materiálov"},
+      "La chaleur": {en:"Warmth",de:"Wärme",es:"Calor",nl:"Warmte",cs:"Teplo",sk:"Teplo"},
+      "a du": {en:"has",de:"hat",es:"tiene",nl:"heeft",cs:"má",sk:"má"},
+      "caractère.": {en:"character.",de:"Charakter.",es:"carácter.",nl:"karakter.",cs:"charakter.",sk:"charakter."},
+      "Du bois de chauffage au charbon, découvrez une sélection pensée pour les moments qui comptent. Choisissez vos produits, composez votre panier et préparez votre commande en quelques instants.": {en:"From firewood to charcoal, discover a selection designed for the moments that matter. Choose your products, add them to your cart and prepare your order in just a few moments.",de:"Von Brennholz bis Holzkohle – entdecken Sie eine Auswahl für die besonderen Momente. Wählen Sie Ihre Produkte, stellen Sie Ihren Warenkorb zusammen und bereiten Sie Ihre Bestellung in wenigen Augenblicken vor.",es:"De la leña al carbón, descubre una selección pensada para los momentos importantes. Elige tus productos, prepara tu cesta y organiza tu pedido en unos instantes.",nl:"Van haardhout tot houtskool: ontdek een selectie voor de momenten die ertoe doen. Kies je producten, vul je winkelmand en bereid je bestelling in enkele ogenblikken voor.",cs:"Od palivového dřeva po dřevěné uhlí – objevte výběr pro chvíle, na kterých záleží. Vyberte si produkty, sestavte košík a připravte objednávku během chvilky.",sk:"Od palivového dreva po drevené uhlie – objavte výber pre chvíle, na ktorých záleží. Vyberte si produkty, naplňte košík a pripravte objednávku za pár okamihov."},
+      "Explorer la boutique →": {en:"Explore the shop →",de:"Zum Shop →",es:"Explorar la tienda →",nl:"Ontdek de winkel →",cs:"Prozkoumat obchod →",sk:"Preskúmať obchod →"},
+      "Demander un devis": {en:"Request a quote",de:"Angebot anfordern",es:"Solicitar presupuesto",nl:"Offerte aanvragen",cs:"Požádat o cenovou nabídku",sk:"Požiadať o cenovú ponuku"},
+      "Suivre ma commande": {en:"Track my order",de:"Bestellung verfolgen",es:"Seguir mi pedido",nl:"Mijn bestelling volgen",cs:"Sledovat objednávku",sk:"Sledovať objednávku"},
+      "Sélection soignée": {en:"Carefully selected",de:"Sorgfältig ausgewählt",es:"Selección cuidada",nl:"Zorgvuldig geselecteerd",cs:"Pečlivý výběr",sk:"Starostlivý výber"},
+      "Prix transparents": {en:"Transparent pricing",de:"Transparente Preise",es:"Precios transparentes",nl:"Transparante prijzen",cs:"Transparentní ceny",sk:"Transparentné ceny"},
+      "Livraison organisée sur devis": {en:"Delivery arranged by quote",de:"Lieferung nach Angebot",es:"Entrega organizada mediante presupuesto",nl:"Levering op basis van offerte",cs:"Doprava sjednaná na základě nabídky",sk:"Doručenie dohodnuté na základe cenovej ponuky"},
+      "Bois et combustibles au choix": {en:"Wood and fuels to choose from",de:"Holz und Brennstoffe zur Auswahl",es:"Madera y combustibles a elegir",nl:"Hout en brandstoffen naar keuze",cs:"Dřevo a paliva dle výběru",sk:"Drevo a palivá podľa výberu"},
+      "Livraison selon votre adresse": {en:"Delivery based on your address",de:"Lieferung je nach Adresse",es:"Entrega según tu dirección",nl:"Levering volgens je adres",cs:"Doručení podle vaší adresy",sk:"Doručenie podľa vašej adresy"},
+      "Informations de traçabilité selon fournisseur": {en:"Traceability information depends on supplier",de:"Rückverfolgbarkeitsangaben je nach Lieferant",es:"Información de trazabilidad según el proveedor",nl:"Traceerbaarheidsinformatie afhankelijk van leverancier",cs:"Informace o sledovatelnosti podle dodavatele",sk:"Informácie o sledovateľnosti podľa dodávateľa"},
+      "La sélection BoisRoyal": {en:"The BoisRoyal selection",de:"Die BoisRoyal-Auswahl",es:"La selección BoisRoyal",nl:"De BoisRoyal-selectie",cs:"Výběr BoisRoyal",sk:"Výber BoisRoyal"},
+      "Le bon combustible. Le bon format.": {en:"The right fuel. The right format.",de:"Der richtige Brennstoff. Das richtige Format.",es:"El combustible adecuado. El formato adecuado.",nl:"De juiste brandstof. Het juiste formaat.",cs:"Správné palivo. Správný formát.",sk:"Správne palivo. Správny formát."},
+      "Des petits formats pratiques aux commandes plus importantes, trouvez le produit qui répond à votre besoin.": {en:"From handy small packs to larger orders, find the product that meets your needs.",de:"Von praktischen Kleinformaten bis zu größeren Bestellungen – finden Sie das passende Produkt.",es:"Desde formatos pequeños y prácticos hasta pedidos más grandes, encuentra el producto que necesitas.",nl:"Van handige kleine verpakkingen tot grotere bestellingen: vind het product dat bij je past.",cs:"Od praktických malých balení po větší objednávky – najděte produkt, který vyhovuje vašim potřebám.",sk:"Od praktických malých balení až po väčšie objednávky – nájdite produkt, ktorý vyhovuje vašim potrebám."},
+      "Pratique au quotidien": {en:"Practical every day",de:"Praktisch im Alltag",es:"Práctico para el día a día",nl:"Praktisch voor elke dag",cs:"Praktické pro každý den",sk:"Praktické na každý deň"},
+      "Filets & petits formats": {en:"Nets & small packs",de:"Netze & Kleinformate",es:"Mallas y formatos pequeños",nl:"Netten & kleine formaten",cs:"Síťky a malá balení",sk:"Sieťky a malé balenia"},
+      "Des formats faciles à transporter et à stocker.": {en:"Easy-to-carry and easy-to-store formats.",de:"Leicht zu transportierende und zu lagernde Formate.",es:"Formatos fáciles de transportar y almacenar.",nl:"Gemakkelijk te vervoeren en op te slaan formaten.",cs:"Formáty, které se snadno přepravují a skladují.",sk:"Formáty, ktoré sa ľahko prepravujú a skladujú."},
+      "Explorer les produits →": {en:"Explore products →",de:"Produkte entdecken →",es:"Explorar productos →",nl:"Producten bekijken →",cs:"Prozkoumat produkty →",sk:"Preskúmať produkty →"},
+      "Pour vos réserves": {en:"For your supplies",de:"Für Ihren Vorrat",es:"Para tus reservas",nl:"Voor je voorraad",cs:"Pro vaše zásoby",sk:"Pre vaše zásoby"},
+      "Bûches & volumes": {en:"Logs & bulk quantities",de:"Scheitholz & größere Mengen",es:"Troncos y grandes volúmenes",nl:"Haardblokken & grote volumes",cs:"Polena a větší objemy",sk:"Polená a väčšie objemy"},
+      "Préparez votre stock selon vos besoins.": {en:"Build your stock according to your needs.",de:"Stellen Sie Ihren Vorrat nach Bedarf zusammen.",es:"Prepara tus reservas según tus necesidades.",nl:"Stel je voorraad samen volgens je behoeften.",cs:"Připravte si zásoby podle svých potřeb.",sk:"Pripravte si zásoby podľa svojich potrieb."},
+      "Cuisson & braises": {en:"Cooking & embers",de:"Grillen & Glut",es:"Cocción y brasas",nl:"Koken & gloeiende kolen",cs:"Vaření a žhavé uhlíky",sk:"Varenie a žeravé uhlíky"},
+      "Charbon": {en:"Charcoal",de:"Holzkohle",es:"Carbón",nl:"Houtskool",cs:"Dřevěné uhlí",sk:"Drevené uhlie"},
+      "Découvrez les conditionnements disponibles.": {en:"Discover the available packaging options.",de:"Entdecken Sie die verfügbaren Verpackungsgrößen.",es:"Descubre los formatos disponibles.",nl:"Ontdek de beschikbare verpakkingen.",cs:"Prohlédněte si dostupná balení.",sk:"Pozrite si dostupné balenia."},
+      "La boutique BoisRoyal": {en:"The BoisRoyal shop",de:"Der BoisRoyal-Shop",es:"La tienda BoisRoyal",nl:"De BoisRoyal-winkel",cs:"Obchod BoisRoyal",sk:"Obchod BoisRoyal"},
+      "Ajoutez vos articles au panier. Les frais de livraison seront confirmés séparément.": {en:"Add items to your cart. Delivery costs will be confirmed separately.",de:"Legen Sie Artikel in den Warenkorb. Die Lieferkosten werden separat bestätigt.",es:"Añade artículos a tu cesta. Los gastos de envío se confirmarán por separado.",nl:"Voeg artikelen toe aan je winkelmand. De bezorgkosten worden apart bevestigd.",cs:"Přidejte zboží do košíku. Cena dopravy bude potvrzena samostatně.",sk:"Pridajte položky do košíka. Cena doručenia bude potvrdená samostatne."},
+      "Tout voir": {en:"View all",de:"Alle anzeigen",es:"Ver todo",nl:"Alles bekijken",cs:"Zobrazit vše",sk:"Zobraziť všetko"},
+      "Bois de chauffage": {en:"Firewood",de:"Brennholz",es:"Leña",nl:"Brandhout",cs:"Palivové dřevo",sk:"Palivové drevo"},
+      "Accès direct": {en:"Quick access",de:"Direktzugriff",es:"Acceso directo",nl:"Directe toegang",cs:"Přímý přístup",sk:"Priamy prístup"},
+      "Retrouvez aussi nos quatre fiches produits :": {en:"You can also view our four product pages:",de:"Entdecken Sie auch unsere vier Produktseiten:",es:"Consulta también nuestras cuatro fichas de productos:",nl:"Bekijk ook onze vier productpagina's:",cs:"Prohlédněte si také naše čtyři produktové stránky:",sk:"Pozrite si aj naše štyri produktové stránky:"},
+      "Bois petit filet": {en:"Small firewood net",de:"Kleines Brennholznetz",es:"Malla pequeña de leña",nl:"Klein net brandhout",cs:"Malá síťka palivového dřeva",sk:"Malá sieťka palivového dreva"},
+      "Lot familial 40 L": {en:"Family pack 40 L",de:"Familienpaket 40 l",es:"Lote familiar 40 L",nl:"Familieverpakking 40 l",cs:"Rodinné balení 40 l",sk:"Rodinné balenie 40 l"},
+      "Charbon petit sac": {en:"Small charcoal bag",de:"Kleiner Holzkohlesack",es:"Saco pequeño de carbón",nl:"Kleine zak houtskool",cs:"Malý pytel dřevěného uhlí",sk:"Malé vrece dreveného uhlia"},
+      "Charbon grand sac": {en:"Large charcoal bag",de:"Großer Holzkohlesack",es:"Saco grande de carbón",nl:"Grote zak houtskool",cs:"Velký pytel dřevěného uhlí",sk:"Veľké vrece dreveného uhlia"},
+      "La confiance de nos clients": {en:"Our customers' trust",de:"Das Vertrauen unserer Kunden",es:"La confianza de nuestros clientes",nl:"Het vertrouwen van onze klanten",cs:"Důvěra našich zákazníků",sk:"Dôvera našich zákazníkov"},
+      "Ils parlent de leur expérience.": {en:"They share their experience.",de:"Sie berichten von ihren Erfahrungen.",es:"Comparten su experiencia.",nl:"Zij delen hun ervaring.",cs:"Sdílejí své zkušenosti.",sk:"Delia sa o svoje skúsenosti."},
+      "Découvrez les retours de clients ayant réellement reçu leur commande.": {en:"Read feedback from customers who have received their orders.",de:"Lesen Sie Rückmeldungen von Kunden, die ihre Bestellung tatsächlich erhalten haben.",es:"Descubre las opiniones de clientes que realmente han recibido su pedido.",nl:"Lees ervaringen van klanten die hun bestelling daadwerkelijk hebben ontvangen.",cs:"Přečtěte si zkušenosti zákazníků, kteří svou objednávku skutečně obdrželi.",sk:"Prečítajte si skúsenosti zákazníkov, ktorí svoju objednávku skutočne dostali."},
+      "Chargement des avis...": {en:"Loading reviews...",de:"Bewertungen werden geladen...",es:"Cargando opiniones...",nl:"Beoordelingen laden...",cs:"Načítání recenzí...",sk:"Načítavajú sa recenzie..."},
+      "Chargement des témoignages...": {en:"Loading testimonials...",de:"Erfahrungsberichte werden geladen...",es:"Cargando testimonios...",nl:"Ervaringen laden...",cs:"Načítání referencí...",sk:"Načítavajú sa referencie..."},
+      "Vous avez déjà commandé chez BoisRoyal ?": {en:"Have you already ordered from BoisRoyal?",de:"Haben Sie bereits bei BoisRoyal bestellt?",es:"¿Ya has hecho un pedido en BoisRoyal?",nl:"Heb je al bij BoisRoyal besteld?",cs:"Objednali jste již u BoisRoyal?",sk:"Objednali ste si už v BoisRoyal?"},
+      "Votre expérience compte ! Choisissez le produit acheté dans notre catalogue et partagez votre avis.": {en:"Your experience matters! Choose the product you purchased from our catalogue and share your review.",de:"Ihre Erfahrung zählt! Wählen Sie das gekaufte Produkt aus unserem Katalog und teilen Sie Ihre Meinung.",es:"¡Tu experiencia cuenta! Elige el producto que compraste en nuestro catálogo y comparte tu opinión.",nl:"Jouw ervaring telt! Kies het product dat je in onze catalogus hebt gekocht en deel je mening.",cs:"Na vašich zkušenostech záleží! Vyberte produkt zakoupený v našem katalogu a podělte se o svůj názor.",sk:"Na vašich skúsenostiach záleží! Vyberte produkt zakúpený v našom katalógu a podeľte sa o svoj názor."},
+      "✍ Laisser un avis": {en:"✍ Leave a review",de:"✍ Bewertung abgeben",es:"✍ Dejar una opinión",nl:"✍ Een beoordeling achterlaten",cs:"✍ Napsat recenzi",sk:"✍ Napísať recenziu"},
+      "Une livraison transparente": {en:"Transparent delivery",de:"Transparente Lieferung",es:"Entrega transparente",nl:"Transparante levering",cs:"Transparentní doručení",sk:"Transparentné doručenie"},
+      "La chaleur, jusque chez vous.": {en:"Warmth, delivered to your door.",de:"Wärme bis zu Ihnen nach Hause.",es:"El calor, hasta tu hogar.",nl:"Warmte tot aan je deur.",cs:"Teplo až k vám domů.",sk:"Teplo až k vám domov."},
+      "Le transport dépend de votre adresse, de la quantité et du type de produit. Nous vérifions les frais avec vous avant toute confirmation.": {en:"Delivery depends on your address, quantity and product type. We check the costs with you before confirming anything.",de:"Der Transport hängt von Ihrer Adresse, der Menge und der Produktart ab. Wir prüfen die Kosten mit Ihnen vor jeder Bestätigung.",es:"El transporte depende de tu dirección, la cantidad y el tipo de producto. Comprobamos los gastos contigo antes de confirmar.",nl:"Het vervoer hangt af van je adres, de hoeveelheid en het producttype. We controleren de kosten samen voordat iets wordt bevestigd.",cs:"Doprava závisí na vaší adrese, množství a typu produktu. Náklady s vámi ověříme před potvrzením.",sk:"Doprava závisí od vašej adresy, množstva a typu produktu. Náklady s vami overíme pred potvrdením."},
+      "Indiquez votre ville et votre adresse.": {en:"Enter your town and address.",de:"Geben Sie Ihren Ort und Ihre Adresse an.",es:"Indica tu ciudad y dirección.",nl:"Vermeld je plaats en adres.",cs:"Uveďte své město a adresu.",sk:"Uveďte svoje mesto a adresu."},
+      "Choisissez les produits et les quantités.": {en:"Choose your products and quantities.",de:"Wählen Sie Produkte und Mengen.",es:"Elige los productos y las cantidades.",nl:"Kies je producten en aantallen.",cs:"Vyberte produkty a množství.",sk:"Vyberte produkty a množstvá."},
+      "Recevez le montant total avant confirmation.": {en:"Receive the total amount before confirming.",de:"Sie erhalten den Gesamtbetrag vor der Bestätigung.",es:"Recibe el importe total antes de confirmar.",nl:"Ontvang het totaalbedrag vóór bevestiging.",cs:"Celkovou částku obdržíte před potvrzením.",sk:"Celkovú sumu dostanete pred potvrdením."},
+      "Préparer ma commande →": {en:"Prepare my order →",de:"Meine Bestellung vorbereiten →",es:"Preparar mi pedido →",nl:"Mijn bestelling voorbereiden →",cs:"Připravit objednávku →",sk:"Pripraviť objednávku →"},
+      "L’exigence BoisRoyal": {en:"The BoisRoyal standard",de:"Der BoisRoyal-Anspruch",es:"El compromiso BoisRoyal",nl:"De standaard van BoisRoyal",cs:"Standard BoisRoyal",sk:"Štandard BoisRoyal"},
+      "La qualité se choisit.": {en:"Quality is a choice.",de:"Qualität ist eine bewusste Wahl.",es:"La calidad se elige.",nl:"Kwaliteit kies je bewust.",cs:"Kvalita je volba.",sk:"Kvalita je voľba."},
+      "La confiance se construit.": {en:"Trust is built.",de:"Vertrauen entsteht.",es:"La confianza se construye.",nl:"Vertrouwen bouw je op.",cs:"Důvěra se buduje.",sk:"Dôvera sa buduje."},
+      "Nous privilégions une sélection attentive, des informations claires et une relation transparente à chaque étape.": {en:"We focus on careful selection, clear information and a transparent relationship at every step.",de:"Wir setzen auf eine sorgfältige Auswahl, klare Informationen und Transparenz bei jedem Schritt.",es:"Priorizamos una selección cuidadosa, información clara y una relación transparente en cada etapa.",nl:"We kiezen voor een zorgvuldige selectie, duidelijke informatie en een transparante relatie in elke stap.",cs:"Dáváme přednost pečlivému výběru, jasným informacím a transparentnímu přístupu v každém kroku.",sk:"Uprednostňujeme starostlivý výber, jasné informácie a transparentný prístup v každom kroku."},
+      "Sélection attentive": {en:"Careful selection",de:"Sorgfältige Auswahl",es:"Selección cuidadosa",nl:"Zorgvuldige selectie",cs:"Pečlivý výběr",sk:"Starostlivý výber"},
+      "Des produits choisis selon leur usage, leur format et les informations communiquées par nos fournisseurs.": {en:"Products selected according to their use, format and the information provided by our suppliers.",de:"Produkte, ausgewählt nach Verwendungszweck, Format und den Angaben unserer Lieferanten.",es:"Productos seleccionados según su uso, formato y la información facilitada por nuestros proveedores.",nl:"Producten geselecteerd op basis van gebruik, formaat en informatie van onze leveranciers.",cs:"Produkty vybrané podle použití, formátu a informací od našich dodavatelů.",sk:"Produkty vybrané podľa použitia, formátu a informácií od našich dodávateľov."},
+      "Transparence": {en:"Transparency",de:"Transparenz",es:"Transparencia",nl:"Transparantie",cs:"Transparentnost",sk:"Transparentnosť"},
+      "Les prix des produits sont affichés clairement. Les frais de transport sont confirmés avant validation.": {en:"Product prices are clearly displayed. Delivery costs are confirmed before approval.",de:"Die Produktpreise werden klar angezeigt. Die Transportkosten werden vor der Bestätigung mitgeteilt.",es:"Los precios de los productos se muestran claramente. Los gastos de transporte se confirman antes de validar.",nl:"Productprijzen worden duidelijk weergegeven. Bezorgkosten worden vóór bevestiging meegedeeld.",cs:"Ceny produktů jsou jasně uvedeny. Náklady na dopravu jsou potvrzeny před schválením.",sk:"Ceny produktov sú jasne uvedené. Náklady na dopravu sa potvrdzujú pred schválením."},
+      "Traçabilité": {en:"Traceability",de:"Rückverfolgbarkeit",es:"Trazabilidad",nl:"Traceerbaarheid",cs:"Sledovatelnost",sk:"Sledovateľnosť"},
+      "Les informations d’origine et les justificatifs disponibles sont vérifiés auprès des fournisseurs, selon les produits.": {en:"Origin information and available supporting documents are checked with suppliers, depending on the product.",de:"Herkunftsangaben und verfügbare Nachweise werden je nach Produkt bei den Lieferanten überprüft.",es:"La información de origen y los documentos disponibles se verifican con los proveedores según el producto.",nl:"Herkomstinformatie en beschikbare bewijsstukken worden per product bij leveranciers gecontroleerd.",cs:"Informace o původu a dostupné doklady se podle produktu ověřují u dodavatelů.",sk:"Informácie o pôvode a dostupné doklady sa podľa produktu overujú u dodávateľov."},
+      "BoisRoyal ne revendique pas à ce jour de certification PEFC ou FSC propre à l’entreprise. Toute référence à une certification fournisseur sera indiquée uniquement lorsqu’elle est documentée et vérifiable.": {en:"BoisRoyal does not currently claim its own PEFC or FSC certification. Any supplier certification will only be mentioned when documented and verifiable.",de:"BoisRoyal beansprucht derzeit keine eigene PEFC- oder FSC-Zertifizierung. Eine Lieferantenzertifizierung wird nur erwähnt, wenn sie dokumentiert und überprüfbar ist.",es:"BoisRoyal no afirma actualmente tener una certificación PEFC o FSC propia. Solo se mencionará una certificación del proveedor cuando esté documentada y pueda verificarse.",nl:"BoisRoyal claimt momenteel geen eigen PEFC- of FSC-certificering. Een leverancierscertificering wordt alleen vermeld als deze gedocumenteerd en verifieerbaar is.",cs:"BoisRoyal v současnosti netvrdí, že má vlastní certifikaci PEFC nebo FSC. Certifikace dodavatele bude uvedena pouze tehdy, bude-li doložena a ověřitelná.",sk:"BoisRoyal v súčasnosti netvrdí, že má vlastnú certifikáciu PEFC alebo FSC. Certifikácia dodávateľa sa uvedie iba vtedy, ak je zdokumentovaná a overiteľná."},
+      "Simple et transparent": {en:"Simple and transparent",de:"Einfach und transparent",es:"Sencillo y transparente",nl:"Eenvoudig en transparant",cs:"Jednoduše a transparentně",sk:"Jednoducho a transparentne"},
+      "Comment commander ?": {en:"How to order",de:"Wie bestellen?",es:"¿Cómo hacer un pedido?",nl:"Hoe bestellen?",cs:"Jak objednat?",sk:"Ako objednať?"},
+      "Vous gardez le contrôle à chaque étape.": {en:"You stay in control at every step.",de:"Sie behalten bei jedem Schritt die Kontrolle.",es:"Tú tienes el control en cada etapa.",nl:"Je houdt bij elke stap de controle.",cs:"V každém kroku máte vše pod kontrolou.",sk:"V každom kroku máte všetko pod kontrolou."},
+      "Composez votre panier": {en:"Build your cart",de:"Warenkorb zusammenstellen",es:"Prepara tu cesta",nl:"Vul je winkelmand",cs:"Sestavte košík",sk:"Zostavte košík"},
+      "Choisissez vos produits et ajustez les quantités souhaitées.": {en:"Choose your products and adjust the quantities you need.",de:"Wählen Sie Ihre Produkte und passen Sie die gewünschten Mengen an.",es:"Elige tus productos y ajusta las cantidades que necesitas.",nl:"Kies je producten en pas de gewenste aantallen aan.",cs:"Vyberte produkty a upravte požadované množství.",sk:"Vyberte produkty a upravte požadované množstvá."},
+      "Indiquez votre adresse": {en:"Enter your address",de:"Geben Sie Ihre Adresse an",es:"Indica tu dirección",nl:"Vul je adres in",cs:"Uveďte svou adresu",sk:"Uveďte svoju adresu"},
+      "Transmettez vos coordonnées pour que nous calculions la livraison.": {en:"Provide your details so we can calculate delivery.",de:"Teilen Sie uns Ihre Kontaktdaten mit, damit wir die Lieferung berechnen können.",es:"Facilita tus datos para que podamos calcular la entrega.",nl:"Geef je gegevens door zodat we de levering kunnen berekenen.",cs:"Sdělte nám své kontaktní údaje, abychom mohli vypočítat dopravu.",sk:"Poskytnite nám svoje údaje, aby sme mohli vypočítať doručenie."},
+      "Validez votre commande": {en:"Confirm your order",de:"Bestellung bestätigen",es:"Confirma tu pedido",nl:"Bevestig je bestelling",cs:"Potvrďte objednávku",sk:"Potvrďte objednávku"},
+      "Vérifiez le prix des produits, du transport et les modalités de paiement avant confirmation.": {en:"Check product prices, delivery costs and payment terms before confirming.",de:"Prüfen Sie vor der Bestätigung die Produktpreise, Transportkosten und Zahlungsbedingungen.",es:"Comprueba los precios de los productos, el transporte y las condiciones de pago antes de confirmar.",nl:"Controleer vóór bevestiging de productprijzen, bezorgkosten en betalingsvoorwaarden.",cs:"Před potvrzením zkontrolujte ceny produktů, dopravu a platební podmínky.",sk:"Pred potvrdením skontrolujte ceny produktov, dopravu a platobné podmienky."},
+      "Un projet, un besoin ?": {en:"A project or a specific need?",de:"Ein Vorhaben oder ein Bedarf?",es:"¿Un proyecto o una necesidad?",nl:"Een project of een specifieke behoefte?",cs:"Máte projekt nebo konkrétní potřebu?",sk:"Máte projekt alebo konkrétnu potrebu?"},
+      "Préparons votre commande.": {en:"Let's prepare your order.",de:"Bereiten wir Ihre Bestellung vor.",es:"Preparemos tu pedido.",nl:"Laten we je bestelling voorbereiden.",cs:"Připravme vaši objednávku.",sk:"Pripravme vašu objednávku."},
+      "Commencez par choisir vos produits ou demandez un devis personnalisé.": {en:"Start by choosing your products or request a tailored quote.",de:"Wählen Sie zunächst Ihre Produkte aus oder fordern Sie ein individuelles Angebot an.",es:"Empieza eligiendo tus productos o solicita un presupuesto personalizado.",nl:"Kies eerst je producten of vraag een offerte op maat aan.",cs:"Začněte výběrem produktů nebo požádejte o individuální nabídku.",sk:"Začnite výberom produktov alebo požiadajte o individuálnu ponuku."},
+      "Bois de chauffage et charbon. Une boutique simple, une sélection soignée et une livraison confirmée avec vous.": {en:"Firewood and charcoal. A simple shop, a carefully selected range and delivery confirmed with you.",de:"Brennholz und Holzkohle. Ein einfacher Shop, eine sorgfältige Auswahl und eine mit Ihnen abgestimmte Lieferung.",es:"Leña y carbón. Una tienda sencilla, una selección cuidada y una entrega confirmada contigo.",nl:"Brandhout en houtskool. Een eenvoudige winkel, een zorgvuldige selectie en levering in overleg met jou.",cs:"Palivové dřevo a dřevěné uhlí. Jednoduchý obchod, pečlivý výběr a doručení potvrzené s vámi.",sk:"Palivové drevo a drevené uhlie. Jednoduchý obchod, starostlivý výber a doručenie potvrdené s vami."},
+      "Navigation": {en:"Navigation",de:"Navigation",es:"Navegación",nl:"Navigatie",cs:"Navigace",sk:"Navigácia"},
+      "Nous contacter": {en:"Contact us",de:"Kontakt",es:"Contactar",nl:"Contact",cs:"Kontaktujte nás",sk:"Kontaktujte nás"},
+      "Livraison en Europe selon destination": {en:"Delivery in Europe depending on destination",de:"Lieferung in Europa je nach Zielort",es:"Entrega en Europa según el destino",nl:"Levering in Europa afhankelijk van bestemming",cs:"Doručení po Evropě podle cílového místa",sk:"Doručenie v Európe podľa cieľového miesta"},
+      "Informations fournisseurs vérifiées selon disponibilité": {en:"Supplier information checked when available",de:"Lieferanteninformationen werden nach Verfügbarkeit geprüft",es:"Información de proveedores verificada según disponibilidad",nl:"Leveranciersinformatie gecontroleerd indien beschikbaar",cs:"Informace od dodavatelů ověřené podle dostupnosti",sk:"Informácie od dodávateľov overené podľa dostupnosti"},
+      "© ": {en:"© ",de:"© ",es:"© ",nl:"© ",cs:"© ",sk:"© "},
+      "BoisRoyal. Tous droits réservés.": {en:"BoisRoyal. All rights reserved.",de:"BoisRoyal. Alle Rechte vorbehalten.",es:"BoisRoyal. Todos los derechos reservados.",nl:"BoisRoyal. Alle rechten voorbehouden.",cs:"BoisRoyal. Všechna práva vyhrazena.",sk:"BoisRoyal. Všetky práva vyhradené."},
+      "BoisRoyal · La chaleur a du caractère.": {en:"BoisRoyal · Warmth with character.",de:"BoisRoyal · Wärme mit Charakter.",es:"BoisRoyal · Calor con carácter.",nl:"BoisRoyal · Warmte met karakter.",cs:"BoisRoyal · Teplo s charakterem.",sk:"BoisRoyal · Teplo s charakterom."},
+      "Voir mon panier · ": {en:"View my cart · ",de:"Warenkorb ansehen · ",es:"Ver mi cesta · ",nl:"Mijn winkelmand bekijken · ",cs:"Zobrazit košík · ",sk:"Zobraziť košík · "},
+      " article(s)": {en:" item(s)",de:" Artikel",es:" artículo(s)",nl:" artikel(en)",cs:" položek",sk:" položiek"},
+      "Partagez votre expérience": {en:"Share your experience",de:"Teilen Sie Ihre Erfahrung",es:"Comparte tu experiencia",nl:"Deel je ervaring",cs:"Podělte se o svou zkušenost",sk:"Podeľte sa o svoju skúsenosť"},
+      "Pour garantir l'authenticité des avis, indiquez les informations de votre commande livrée.": {en:"To ensure reviews are authentic, provide the details of your delivered order.",de:"Um die Echtheit der Bewertungen sicherzustellen, geben Sie bitte die Angaben zu Ihrer zugestellten Bestellung an.",es:"Para garantizar la autenticidad de las opiniones, indica los datos de tu pedido entregado.",nl:"Vermeld de gegevens van je geleverde bestelling om de echtheid van beoordelingen te garanderen.",cs:"Pro ověření pravosti recenzí uveďte údaje o doručené objednávce.",sk:"Na overenie pravosti recenzií uveďte údaje o doručenej objednávke."},
+      "Produit acheté": {en:"Product purchased",de:"Gekauftes Produkt",es:"Producto comprado",nl:"Gekocht product",cs:"Zakoupený produkt",sk:"Zakúpený produkt"},
+      "Choisissez votre produit": {en:"Choose your product",de:"Wählen Sie Ihr Produkt",es:"Elige tu producto",nl:"Kies je product",cs:"Vyberte produkt",sk:"Vyberte produkt"},
+      "E-mail utilisé lors de la commande": {en:"Email used for the order",de:"Bei der Bestellung verwendete E-Mail-Adresse",es:"Correo electrónico utilizado en el pedido",nl:"E-mailadres gebruikt bij de bestelling",cs:"E-mail použitý při objednávce",sk:"E-mail použitý pri objednávke"},
+      "Votre adresse e-mail": {en:"Your email address",de:"Ihre E-Mail-Adresse",es:"Tu correo electrónico",nl:"Je e-mailadres",cs:"Vaše e-mailová adresa",sk:"Vaša e-mailová adresa"},
+      "Votre note": {en:"Your rating",de:"Ihre Bewertung",es:"Tu valoración",nl:"Je beoordeling",cs:"Vaše hodnocení",sk:"Vaše hodnotenie"},
+      "Choisissez une note": {en:"Choose a rating",de:"Wählen Sie eine Bewertung",es:"Elige una valoración",nl:"Kies een beoordeling",cs:"Vyberte hodnocení",sk:"Vyberte hodnotenie"},
+      "★★★★★ — Excellent": {en:"★★★★★ — Excellent",de:"★★★★★ — Ausgezeichnet",es:"★★★★★ — Excelente",nl:"★★★★★ — Uitstekend",cs:"★★★★★ — Vynikající",sk:"★★★★★ — Výborné"},
+      "★★★★ — Très bien": {en:"★★★★ — Very good",de:"★★★★ — Sehr gut",es:"★★★★ — Muy bien",nl:"★★★★ — Zeer goed",cs:"★★★★ — Velmi dobré",sk:"★★★★ — Veľmi dobré"},
+      "★★★ — Bien": {en:"★★★ — Good",de:"★★★ — Gut",es:"★★★ — Bien",nl:"★★★ — Goed",cs:"★★★ — Dobré",sk:"★★★ — Dobré"},
+      "★★ — Moyen": {en:"★★ — Average",de:"★★ — Mittelmäßig",es:"★★ — Regular",nl:"★★ — Gemiddeld",cs:"★★ — Průměrné",sk:"★★ — Priemerné"},
+      "★ — Décevant": {en:"★ — Disappointing",de:"★ — Enttäuschend",es:"★ — Decepcionante",nl:"★ — Teleurstellend",cs:"★ — Zklamání",sk:"★ — Sklamanie"},
+      "Votre commentaire": {en:"Your comment",de:"Ihr Kommentar",es:"Tu comentario",nl:"Je opmerking",cs:"Váš komentář",sk:"Váš komentár"},
+      "Racontez-nous votre expérience (facultatif)...": {en:"Tell us about your experience (optional)...",de:"Erzählen Sie uns von Ihrer Erfahrung (optional)...",es:"Cuéntanos tu experiencia (opcional)...",nl:"Vertel ons over je ervaring (optioneel)...",cs:"Popište nám svou zkušenost (nepovinné)...",sk:"Opíšte nám svoju skúsenosť (nepovinné)..."},
+      "Envoyer mon avis": {en:"Submit my review",de:"Meine Bewertung senden",es:"Enviar mi opinión",nl:"Mijn beoordeling verzenden",cs:"Odeslat recenzi",sk:"Odoslať recenziu"},
+      "Votre panier": {en:"Your cart",de:"Ihr Warenkorb",es:"Tu cesta",nl:"Je winkelmand",cs:"Váš košík",sk:"Váš košík"},
+      "Sous-total produits": {en:"Products subtotal",de:"Zwischensumme Produkte",es:"Subtotal de productos",nl:"Subtotaal producten",cs:"Mezisoučet produktů",sk:"Medzisúčet produktov"},
+      "Hors frais de livraison. Le montant du transport et le total définitif seront confirmés avec vous.": {en:"Excluding delivery costs. The transport charge and final total will be confirmed with you.",de:"Zuzüglich Lieferkosten. Transportkosten und endgültiger Gesamtbetrag werden mit Ihnen bestätigt.",es:"Sin gastos de envío. El coste del transporte y el total definitivo se confirmarán contigo.",nl:"Exclusief bezorgkosten. De transportkosten en het definitieve totaal worden met je bevestigd.",cs:"Bez nákladů na dopravu. Cena dopravy a konečná částka budou potvrzeny s vámi.",sk:"Bez nákladov na doručenie. Cena dopravy a konečná suma budú potvrdené s vami."},
+      "Continuer ma commande →": {en:"Continue my order →",de:"Meine Bestellung fortsetzen →",es:"Continuar mi pedido →",nl:"Mijn bestelling voortzetten →",cs:"Pokračovat v objednávce →",sk:"Pokračovať v objednávke →"},
+      "Rechercher un produit…": {en:"Search for a product…",de:"Produkt suchen…",es:"Buscar un producto…",nl:"Een product zoeken…",cs:"Hledat produkt…",sk:"Hľadať produkt…"},
+      "Voir mon panier · ": {en:"View my cart · ",de:"Warenkorb ansehen · ",es:"Ver mi cesta · ",nl:"Mijn winkelmand bekijken · ",cs:"Zobrazit košík · ",sk:"Zobraziť košík · "},
+      " article(s)": {en:" item(s)",de:" Artikel",es:" artículo(s)",nl:" artikel(en)",cs:" položek",sk:" položiek"},
+      "Aucun produit n’est actuellement disponible. Revenez bientôt ou contactez-nous.": {en:"No products are currently available. Please come back soon or contact us.",de:"Derzeit sind keine Produkte verfügbar. Besuchen Sie uns bald wieder oder kontaktieren Sie uns.",es:"No hay productos disponibles por el momento. Vuelve pronto o ponte en contacto con nosotros.",nl:"Er zijn momenteel geen producten beschikbaar. Kom binnenkort terug of neem contact met ons op.",cs:"Momentálně nejsou k dispozici žádné produkty. Vraťte se brzy nebo nás kontaktujte.",sk:"Momentálne nie sú dostupné žiadne produkty. Vráťte sa čoskoro alebo nás kontaktujte."},
+      "Aucun avis publié pour le moment.": {en:"No reviews published yet.",de:"Bisher wurden keine Bewertungen veröffentlicht.",es:"Todavía no hay opiniones publicadas.",nl:"Er zijn nog geen beoordelingen gepubliceerd.",cs:"Zatím nebyla zveřejněna žádná recenze.",sk:"Zatiaľ nebola zverejnená žiadna recenzia."},
+      "Soyez parmi les premiers à partager votre expérience !": {en:"Be among the first to share your experience!",de:"Gehören Sie zu den Ersten, die ihre Erfahrungen teilen!",es:"¡Sé de los primeros en compartir tu experiencia!",nl:"Wees een van de eersten die je ervaring deelt!",cs:"Buďte mezi prvními, kdo se podělí o svou zkušenost!",sk:"Buďte medzi prvými, ktorí sa podelia o svoju skúsenosť!"},
+      "avis clients affichés": {en:"customer reviews displayed",de:"Kundenbewertungen angezeigt",es:"opiniones de clientes mostradas",nl:"klantbeoordelingen weergegeven",cs:"zobrazených zákaznických recenzí",sk:"zobrazených zákazníckych recenzií"},
+      "Avis temporairement indisponibles.": {en:"Reviews are temporarily unavailable.",de:"Bewertungen sind vorübergehend nicht verfügbar.",es:"Las opiniones no están disponibles temporalmente.",nl:"Beoordelingen zijn tijdelijk niet beschikbaar.",cs:"Recenze jsou dočasně nedostupné.",sk:"Recenzie sú dočasne nedostupné."},
+      "Les témoignages seront bientôt disponibles.": {en:"Testimonials will be available soon.",de:"Erfahrungsberichte sind bald verfügbar.",es:"Los testimonios estarán disponibles pronto.",nl:"Ervaringen zijn binnenkort beschikbaar.",cs:"Reference budou brzy k dispozici.",sk:"Referencie budú čoskoro dostupné."},
+      "Le catalogue est encore en chargement. Réessayez dans quelques instants.": {en:"The catalogue is still loading. Please try again in a moment.",de:"Der Katalog wird noch geladen. Bitte versuchen Sie es gleich noch einmal.",es:"El catálogo todavía se está cargando. Inténtalo de nuevo en unos instantes.",nl:"De catalogus wordt nog geladen. Probeer het zo meteen opnieuw.",cs:"Katalog se stále načítá. Zkuste to prosím za chvíli znovu.",sk:"Katalóg sa stále načítava. Skúste to, prosím, o chvíľu znova."},
+      "Merci de remplir tous les champs obligatoires.": {en:"Please complete all required fields.",de:"Bitte füllen Sie alle Pflichtfelder aus.",es:"Completa todos los campos obligatorios.",nl:"Vul alle verplichte velden in.",cs:"Vyplňte prosím všechna povinná pole.",sk:"Vyplňte, prosím, všetky povinné polia."},
+      "Envoi en cours...": {en:"Sending...",de:"Wird gesendet...",es:"Enviando...",nl:"Verzenden...",cs:"Odesílání...",sk:"Odosiela sa..."},
+      "Merci ! Votre avis a bien été envoyé à notre équipe. Il sera vérifié et devra être approuvé avant sa publication.": {en:"Thank you! Your review has been sent to our team. It will be checked and must be approved before publication.",de:"Vielen Dank! Ihre Bewertung wurde an unser Team gesendet. Sie wird geprüft und muss vor der Veröffentlichung freigegeben werden.",es:"¡Gracias! Tu opinión se ha enviado a nuestro equipo. Se revisará y deberá aprobarse antes de publicarse.",nl:"Bedankt! Je beoordeling is naar ons team verzonden. Deze wordt gecontroleerd en moet vóór publicatie worden goedgekeurd.",cs:"Děkujeme! Vaše recenze byla odeslána našemu týmu. Před zveřejněním bude zkontrolována a schválena.",sk:"Ďakujeme! Vaša recenzia bola odoslaná nášmu tímu. Pred zverejnením bude skontrolovaná a schválená."},
+      "L'avis n'a pas pu être envoyé. Vérifiez votre adresse e-mail et réessayez.": {en:"Your review could not be sent. Check your email address and try again.",de:"Ihre Bewertung konnte nicht gesendet werden. Überprüfen Sie Ihre E-Mail-Adresse und versuchen Sie es erneut.",es:"No se pudo enviar tu opinión. Comprueba tu correo electrónico e inténtalo de nuevo.",nl:"Je beoordeling kon niet worden verzonden. Controleer je e-mailadres en probeer het opnieuw.",cs:"Recenzi se nepodařilo odeslat. Zkontrolujte svou e-mailovou adresu a zkuste to znovu.",sk:"Recenziu sa nepodarilo odoslať. Skontrolujte svoju e-mailovú adresu a skúste to znova."},
+      "Votre panier est vide.": {en:"Your cart is empty.",de:"Ihr Warenkorb ist leer.",es:"Tu cesta está vacía.",nl:"Je winkelmand is leeg.",cs:"Váš košík je prázdný.",sk:"Váš košík je prázdny."},
+      "Découvrez nos produits pour commencer.": {en:"Explore our products to get started.",de:"Entdecken Sie unsere Produkte, um loszulegen.",es:"Descubre nuestros productos para empezar.",nl:"Ontdek onze producten om te beginnen.",cs:"Pro začátek si prohlédněte naše produkty.",sk:"Na začiatok si pozrite naše produkty."},
+      "Retirer": {en:"Remove",de:"Entfernen",es:"Quitar",nl:"Verwijderen",cs:"Odebrat",sk:"Odstrániť"},
+      "Fermer": {en:"Close",de:"Schließen",es:"Cerrar",nl:"Sluiten",cs:"Zavřít",sk:"Zavrieť"}
+    };
+
+    function applyHomeTranslations(root=document.body) {
+      const language = window.BoisRoyalI18n?.getLanguage?.() || "fr";
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.parentElement || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(node.parentElement.tagName)) return NodeFilter.FILTER_REJECT;
+          return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.__boisRoyalOriginal === undefined) node.__boisRoyalOriginal = node.nodeValue;
+        const original = node.__boisRoyalOriginal;
+        const trimmed = original.trim();
+        const translation = HOME_TRANSLATIONS[trimmed]?.[language];
+        if (translation) {
+          const leading = original.match(/^\s*/)?.[0] || "";
+          const trailing = original.match(/\s*$/)?.[0] || "";
+          node.nodeValue = leading + translation + trailing;
+        } else if (language === "fr") {
+          node.nodeValue = original;
+        }
+      }
+      document.querySelectorAll("[data-home-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-home-placeholder");
+        const value = HOME_TRANSLATIONS[key]?.[language] || key;
+        el.setAttribute("placeholder", value);
+      });
+      document.querySelectorAll("[data-home-aria]").forEach(el => {
+        const key = el.getAttribute("data-home-aria");
+        el.setAttribute("aria-label", HOME_TRANSLATIONS[key]?.[language] || key);
+      });
+    }
+
+    function homeText(french) {
+      const language = window.BoisRoyalI18n?.getLanguage?.() || "fr";
+      return HOME_TRANSLATIONS[french]?.[language] || french;
+    }
 
     const SUPABASE_URL="https://evvblxiitorfdniqmqcf.supabase.co";
     const SUPABASE_KEY="sb_publishable_pJHLKhN_Qvj8M38uFNx4ow_WktH1zZC";
@@ -1513,6 +1686,7 @@
           </div>
         </article>`;
       }).join("");
+      applyHomeTranslations();
     }
 
     async function loadProducts(){
@@ -1535,7 +1709,7 @@
         products=data||[];
 
         if(!products.length){
-          grid.innerHTML='<div class="empty">Aucun produit n’est actuellement disponible. Revenez bientôt ou contactez-nous.</div>';
+          grid.innerHTML=`<div class="empty">${homeText("Aucun produit n’est actuellement disponible. Revenez bientôt ou contactez-nous.")}</div>`;
           errorBox.hidden=true;
           updateCart();
           return;
@@ -1571,8 +1745,8 @@
         if(!data||!data.length){
           average.textContent="—";
           stars.textContent="☆☆☆☆☆";
-          count.textContent="Aucun avis publié pour le moment.";
-          grid.innerHTML='<div class="reviews-empty">Soyez parmi les premiers à partager votre expérience !</div>';
+          count.textContent=homeText("Aucun avis publié pour le moment.");
+          grid.innerHTML=`<div class="reviews-empty">${homeText("Soyez parmi les premiers à partager votre expérience !")}</div>`;
           return;
         }
 
@@ -1581,7 +1755,7 @@
 
         average.textContent=avg.toFixed(1).replace(".",",")+"/5";
         stars.textContent="★★★★★".slice(0,rounded)+"☆☆☆☆☆".slice(0,5-rounded);
-        count.textContent=data.length+" avis clients affichés";
+        count.textContent=data.length+" "+homeText("avis clients affichés");
 
         grid.innerHTML=data.map(r=>{
           const rating=Math.max(0,Math.min(5,Number(r.rating)||0));
@@ -1594,11 +1768,12 @@
               <div class="review-product">${esc(r.product_name||"Produit BoisRoyal")}</div>
             </article>`;
         }).join("");
+        applyHomeTranslations();
 
       } catch(error) {
         console.error("Erreur avis clients :",error);
-        count.textContent="Avis temporairement indisponibles.";
-        grid.innerHTML='<div class="reviews-empty">Les témoignages seront bientôt disponibles.</div>';
+        count.textContent=homeText("Avis temporairement indisponibles.");
+        grid.innerHTML=`<div class="reviews-empty">${homeText("Les témoignages seront bientôt disponibles.")}</div>`;
       }
     }
 
@@ -1607,10 +1782,10 @@
       const select=document.getElementById("homeReviewProduct");
       const message=document.getElementById("homeReviewMessage");
 
-      select.innerHTML='<option value="">Choisissez votre produit</option>'+
+      select.innerHTML=`<option value="">${homeText("Choisissez votre produit")}</option>`+
         products.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join("");
 
-      message.textContent=products.length?"":"Le catalogue est encore en chargement. Réessayez dans quelques instants.";
+      message.textContent=products.length?"":homeText("Le catalogue est encore en chargement. Réessayez dans quelques instants.");
       modal.style.display="flex";
       document.body.style.overflow="hidden";
     }
@@ -1631,12 +1806,12 @@
       const comment=document.getElementById("homeReviewComment").value.trim();
 
       if(!productId||!email||rating<1||rating>5){
-        message.textContent="Merci de remplir tous les champs obligatoires.";
+        message.textContent=homeText("Merci de remplir tous les champs obligatoires.");
         return;
       }
 
       button.disabled=true;
-      button.textContent="Envoi en cours...";
+      button.textContent=homeText("Envoi en cours...");
       message.textContent="";
 
       try {
@@ -1652,13 +1827,13 @@
         if(error)throw error;
 
         document.getElementById("homeReviewForm").reset();
-        message.textContent="Merci ! Votre avis a bien été envoyé à notre équipe. Il sera vérifié et devra être approuvé avant sa publication.";
+        message.textContent=homeText("Merci ! Votre avis a bien été envoyé à notre équipe. Il sera vérifié et devra être approuvé avant sa publication.");
       } catch(error) {
         console.error("Envoi de l'avis :",error);
-        message.textContent="L'avis n'a pas pu être envoyé. Vérifiez votre adresse e-mail et réessayez.";
+        message.textContent=homeText("L'avis n'a pas pu être envoyé. Vérifiez votre adresse e-mail et réessayez.");
       } finally {
         button.disabled=false;
-        button.textContent="Envoyer mon avis";
+        button.textContent=homeText("Envoyer mon avis");
       }
     });
 
@@ -1710,6 +1885,10 @@
 
     function updateCart(){
       const count=cartCount();
+      const mobileLabel=document.getElementById("mobileCartLabel");
+      const mobileSuffix=document.getElementById("mobileCartSuffix");
+      if(mobileLabel) mobileLabel.textContent=homeText("Voir mon panier · ");
+      if(mobileSuffix) mobileSuffix.textContent=homeText(" article(s)");
 
       document.getElementById("cartCount").textContent=count;
       document.getElementById("mobileCartCount").textContent=count;
@@ -1719,7 +1898,7 @@
       const checkout=document.querySelector(".checkout");
 
       if(!cart.length){
-        box.innerHTML='<div class="cart-empty">Votre panier est vide.<br>Découvrez nos produits pour commencer.</div>';
+        box.innerHTML=`<div class="cart-empty">${homeText("Votre panier est vide.")}<br>${homeText("Découvrez nos produits pour commencer.")}</div>`;
         checkout.disabled=true;
         return;
       }
@@ -1739,10 +1918,11 @@
           </div>
           <div>
             <b>${money((Number(x.price)||0)*x.quantity)}</b><br>
-            <button class="remove" onclick="removeItem('${esc(String(x.id))}')">Retirer</button>
+            <button class="remove" onclick="removeItem('${esc(String(x.id))}')">${homeText("Retirer")}</button>
           </div>
         </div>
       `).join("");
+      applyHomeTranslations();
     }
 
     function openCart(){
@@ -1775,6 +1955,7 @@
     document.getElementById("productSearch").addEventListener("input",renderProducts);
 
     document.addEventListener("boisroyal:languageChanged",()=>{
+      applyHomeTranslations();
       renderProducts();
       updateCart();
       loadHomeReviews();
@@ -1792,9 +1973,152 @@
 
     document.getElementById("year").textContent=new Date().getFullYear();
 
+    applyHomeTranslations();
     updateCart();
     loadProducts();
     loadHomeReviews();
   </script>
+
+<script>
+(() => {
+  const languages = [
+    { code: "fr", name: "Français", flag: "fr" },
+    { code: "en", name: "English", flag: "gb" },
+    { code: "de", name: "Deutsch", flag: "de" },
+    { code: "es", name: "Español", flag: "es" },
+    { code: "nl", name: "Nederlands", flag: "nl" },
+    { code: "cs", name: "Čeština", flag: "cz" },
+    { code: "sk", name: "Slovenčina", flag: "sk" }
+  ];
+
+  function initFlagSelector() {
+    const select = document.querySelector("[data-language-selector]");
+    if (!select || select.dataset.flagMenuReady) return;
+
+    select.dataset.flagMenuReady = "true";
+
+    const style = document.createElement("style");
+    style.textContent = `
+      .language-select { display:none !important; }
+      .br-language { position:relative; flex-shrink:0; z-index:1000; }
+      .br-language-button {
+        display:flex; align-items:center; gap:9px;
+        min-width:145px; padding:10px 12px;
+        border:1px solid #DCCDBB; border-radius:4px;
+        background:#FFFCF8; color:#30221B;
+        font:700 .78rem "DM Sans",sans-serif; cursor:pointer;
+      }
+      .br-language-button img,
+      .br-language-option img {
+        width:24px; height:17px; object-fit:cover;
+        border-radius:2px; box-shadow:0 0 2px #777;
+      }
+      .br-language-arrow { margin-left:auto; }
+      .br-language-menu {
+        display:none; position:absolute; top:calc(100% + 7px);
+        left:0; min-width:175px; padding:6px;
+        background:#FFFCF8; border:1px solid #DCCDBB;
+        border-radius:5px; box-shadow:0 12px 30px #30221B25;
+      }
+      .br-language.open .br-language-menu { display:block; }
+      .br-language-option {
+        display:flex; align-items:center; gap:10px;
+        width:100%; padding:10px; border:0;
+        background:transparent; color:#30221B;
+        font:600 .82rem "DM Sans",sans-serif;
+        text-align:left; cursor:pointer; border-radius:3px;
+      }
+      .br-language-option:hover,
+      .br-language-option.active { background:#F0E5D8; }
+      .br-language-option img { width:25px; height:18px; }
+      @media(max-width:600px) {
+        .br-language-button { min-width:105px; padding:8px 7px; }
+        .br-language-menu { min-width:155px; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "br-language";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "br-language-button";
+    button.setAttribute("aria-haspopup", "true");
+    button.setAttribute("aria-expanded", "false");
+
+    const menu = document.createElement("div");
+    menu.className = "br-language-menu";
+
+    function flagUrl(code) {
+      const language = languages.find(item => item.code === code) || languages[0];
+      return `https://flagcdn.com/w40/${language.flag}.png`;
+    }
+
+    function updateDisplay() {
+      const current = languages.find(item => item.code === select.value) || languages[0];
+
+      button.innerHTML = `
+        <img src="${flagUrl(current.code)}" alt="${current.name}">
+        <span>${current.name}</span>
+        <span class="br-language-arrow">⌄</span>
+      `;
+
+      menu.querySelectorAll("button").forEach(option => {
+        option.classList.toggle("active", option.dataset.code === current.code);
+        option.setAttribute("aria-pressed", String(option.dataset.code === current.code));
+      });
+    }
+
+    languages.forEach(language => {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "br-language-option";
+      option.dataset.code = language.code;
+      option.innerHTML = `
+        <img src="${flagUrl(language.code)}" alt="">
+        <span>${language.name}</span>
+      `;
+
+      option.addEventListener("click", () => {
+        select.value = language.code;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        wrapper.classList.remove("open");
+        button.setAttribute("aria-expanded", "false");
+        updateDisplay();
+      });
+
+      menu.appendChild(option);
+    });
+
+    button.addEventListener("click", () => {
+      const opened = wrapper.classList.toggle("open");
+      button.setAttribute("aria-expanded", String(opened));
+    });
+
+    document.addEventListener("click", event => {
+      if (!wrapper.contains(event.target)) {
+        wrapper.classList.remove("open");
+        button.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    select.addEventListener("change", updateDisplay);
+    document.addEventListener("boisroyal:languageChanged", updateDisplay);
+
+    wrapper.appendChild(button);
+    wrapper.appendChild(menu);
+    select.parentNode.insertBefore(wrapper, select.nextSibling);
+
+    updateDisplay();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFlagSelector);
+  } else {
+    initFlagSelector();
+  }
+})();
+</script>
 </body>
 </html>
