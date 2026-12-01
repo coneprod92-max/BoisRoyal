@@ -78,19 +78,34 @@ const replaceMeta = (html, attribute, key, content) => {
 };
 
 const setElementContent = (html, id, content) => {
-  const pattern = new RegExp(
-    `(<[a-z][^>]*\\bid=["']${id}["'][^>]*>)[\\s\\S]*?(</[a-z]+>)`,
+  const openingTagPattern = new RegExp(
+    `<([a-z][a-z0-9:-]*)\\b(?=[^>]*\\bid=["']${id}["'])[^>]*>`,
     "i"
   );
 
-  if (!pattern.test(html)) {
+  const match = openingTagPattern.exec(html);
+
+  if (!match) {
     throw new Error(`Élément HTML introuvable : #${id}`);
   }
 
-  return html.replace(
-    pattern,
-    (_, opening, closing) =>
-      `${opening}${escapeHtml(content)}${closing}`
+  const tagName = match[1];
+  const closingTag = `</${tagName}>`;
+  const closingIndex = html.indexOf(
+    closingTag,
+    match.index + match[0].length
+  );
+
+  if (closingIndex === -1) {
+    throw new Error(`Balise fermante introuvable pour : #${id}`);
+  }
+
+  const start = match.index + match[0].length;
+
+  return (
+    html.slice(0, start) +
+    escapeHtml(content) +
+    html.slice(closingIndex)
   );
 };
 
