@@ -1665,7 +1665,9 @@
       }
 
       grid.innerHTML=list.map((p,index)=>{
-        const detailUrl="produit.html?slug="+encodeURIComponent(p.slug||"");
+        const detailUrl = p.slug
+  ? "produit-" + encodeURIComponent(p.slug) + ".html"
+  : "produit.html";
 
         return `<article class="product-card">
           <div class="product-image">
