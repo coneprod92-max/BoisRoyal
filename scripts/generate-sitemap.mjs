@@ -77,6 +77,15 @@ const replaceMeta = (html, attribute, key, content) => {
   return html.replace("</head>", `  ${replacement}\n</head>`);
 };
 
+const removeMeta = (html, attribute, key) => {
+  const pattern = new RegExp(
+    `<meta\\s+${attribute}=["']${key}["'][^>]*>\\s*`,
+    "i"
+  );
+
+  return html.replace(pattern, "");
+};
+
 const setElementContent = (html, id, content) => {
   const openingTagPattern = new RegExp(
     `<([a-z][a-z0-9:-]*)\\b(?=[^>]*\\bid=["']${id}["'])[^>]*>`,
@@ -120,9 +129,50 @@ const setHidden = (html, id, hidden) => {
   }
 
   return html.replace(pattern, (_, opening, closing) => {
-    const cleanOpening = opening.replace(/\s+hidden(?:=["'][^"']*["'])?/i, "");
+    const cleanOpening = opening.replace(
+      /\s+hidden(?:=["'][^"']*["'])?/i,
+      ""
+    );
 
     return `${cleanOpening}${hidden ? " hidden" : ""}${closing}`;
+  });
+};
+
+// Insérer la vraie image directement dans le HTML.
+const setProductImage = (html, imageUrl, altText) => {
+  const pattern = /<img\b(?=[^>]*\bid=["']productImage["'])[^>]*>/i;
+
+  if (!pattern.test(html)) {
+    throw new Error("Image du produit introuvable : #productImage");
+  }
+
+  return html.replace(pattern, (tag) => {
+    const setAttribute = (source, name, value) => {
+      const escapedValue = escapeHtml(value);
+      const attributePattern = new RegExp(
+        `\\s+${name}=["'][^"']*["']`,
+        "i"
+      );
+
+      const replacement = ` ${name}="${escapedValue}"`;
+
+      if (attributePattern.test(source)) {
+        return source.replace(attributePattern, replacement);
+      }
+
+      return source.replace(/\s*\/?>$/, (ending) => {
+        return `${replacement}${ending}`;
+      });
+    };
+
+    let updatedTag = tag;
+
+    updatedTag = setAttribute(updatedTag, "src", imageUrl);
+    updatedTag = setAttribute(updatedTag, "alt", altText);
+    updatedTag = setAttribute(updatedTag, "loading", "eager");
+    updatedTag = setAttribute(updatedTag, "decoding", "async");
+
+    return updatedTag;
   });
 };
 
@@ -235,11 +285,19 @@ for (const product of products) {
   if (imageUrl) {
     html = replaceMeta(html, "property", "og:image", imageUrl);
     html = replaceMeta(html, "name", "twitter:image", imageUrl);
+  } else {
+    html = removeMeta(html, "property", "og:image");
+    html = removeMeta(html, "name", "twitter:image");
   }
 
   // Contenu visible dès le chargement HTML.
   html = setElementContent(html, "productName", name);
   html = setElementContent(html, "productDescription", description);
+
+  // Image réelle du produit, intégrée dans le HTML initial.
+  if (imageUrl) {
+    html = setProductImage(html, imageUrl, name);
+  }
 
   html = setHidden(html, "productContent", false);
   html = setHidden(html, "loading", true);
@@ -274,7 +332,7 @@ for (const product of products) {
     "@type": "Product",
     name,
     description,
-    sku: product.slug,
+    sku: truncate(product.slug, 50),
     brand: {
       "@type": "Brand",
       name: "BoisRoyal"
