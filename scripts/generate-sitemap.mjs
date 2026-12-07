@@ -326,39 +326,8 @@ for (const product of products) {
     'const canonical = "https://boisroyal.net/produit-" + encodeURIComponent(product.slug || "") + ".html";'
   );
 
-  // Données structurées pour les moteurs de recherche.
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name,
-    description,
-    sku: truncate(product.slug, 50),
-    brand: {
-      "@type": "Brand",
-      name: "BoisRoyal"
-    },
-    url: pageUrl
-  };
-
-  if (imageUrl) {
-    structuredData.image = [imageUrl];
-  }
-
-  const price = Number(product.price);
-
-  if (Number.isFinite(price) && price > 0) {
-    structuredData.offers = {
-      "@type": "Offer",
-      price: price.toString(),
-      priceCurrency: "EUR",
-      url: pageUrl
-    };
-  }
-
-  html = html.replace(
-    "</head>",
-    `  <script type="application/ld+json">${JSON.stringify(structuredData).replaceAll("<", "\\u003c")}</script>\n</head>`
-  );
+  // Le balisage Product est généré uniquement par produit.html.
+  // Cela évite deux entités Product concurrentes sur chaque page.
 
   await writeFile(filePath, html, "utf8");
 
