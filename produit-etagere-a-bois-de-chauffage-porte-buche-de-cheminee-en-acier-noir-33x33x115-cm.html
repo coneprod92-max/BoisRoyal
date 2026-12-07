@@ -458,7 +458,6 @@
       .language-select { max-width: 115px; }
     }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Étagère à bois de chauffage porte-bûche de cheminée en acier noir 33x33x115 cm","description":"Vendeur: boisroya ✉️ (243.903) 99.5%, Lieu où se trouve: Lyon, Lieu de livraison: partout en France, Numéro de l'objet: 276158071871 Condition: NeufMarque: eris-car(CR)Type: Porte-bûchesMatériau: AcierCouleur: NoirHauteur: 115 cmLargeur: 33 cmNuméro de pièce fabricant: 490009587Poids: environ 3,6 kgAdapté à: Intérieur/extérieurCaractéristiques: Résistant aux intempéries, Pour intérieur et extérieurEAN: 4064649141667Etat: NeufFinition de surface: NeufGarantie: ouiClasse de produit: Maison et jardinMatériau étagère: acier, revêtu par poudreTaille (LxHxP): environ 33 x 115 x 33 cmProfilé du cadre","sku":"etagere-a-bois-de-chauffage-porte-buche-de-chemin…","brand":{"@type":"Brand","name":"BoisRoyal"},"url":"https://boisroyal.net/produit-etagere-a-bois-de-chauffage-porte-buche-de-cheminee-en-acier-noir-33x33x115-cm.html","image":["https://evvblxiitorfdniqmqcf.supabase.co/storage/v1/object/public/boisroyal-products/products/etagere-a-bois-de-chauffage-porte-buche-de-cheminee-en-acier-noir-33x33x115-cm-1795443939034-2a66h54tv5r.webp"],"offers":{"@type":"Offer","price":"45","priceCurrency":"EUR","url":"https://boisroyal.net/produit-etagere-a-bois-de-chauffage-porte-buche-de-cheminee-en-acier-noir-33x33x115-cm.html"}}</script>
 </head>
 
 <body data-product-slug="etagere-a-bois-de-chauffage-porte-buche-de-cheminee-en-acier-noir-33x33x115-cm">
@@ -521,7 +520,7 @@
             <button class="add-button" id="addButton" type="button" data-page-text="addCart">
               Ajouter au panier
             </button>
-            <a href="devis.html" class="quote-button" data-page-text="askQuote">
+            <a href="devis.html" id="quoteButton" class="quote-button" data-page-text="askQuote">
               Demander un devis →
             </a>
           </div>
@@ -1607,7 +1606,11 @@ async function applyProductDescription() {
 
     document.getElementById("addButton")
       .addEventListener("click", addToCart);
-
+document.getElementById("quoteButton")
+  .addEventListener("click", event => {
+    event.preventDefault();
+    addToCart();
+  });
     document.getElementById("reviewForm")
       .addEventListener("submit", submitReview);
 

@@ -458,7 +458,6 @@
       .language-select { max-width: 115px; }
     }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Charbon de bois — petit sac","description":"Sac de charbon de bois de 3 kg, adapté à la cuisson au barbecue.","sku":"charbon-de-bois-petit-sac-3-kg","brand":{"@type":"Brand","name":"BoisRoyal"},"url":"https://boisroyal.net/produit-charbon-de-bois-petit-sac-3-kg.html","image":["https://evvblxiitorfdniqmqcf.supabase.co/storage/v1/object/public/boisroyal-products/products/charbon-de-bois-petit-sac-1796405606753-6uyadl0us6v.jpg"],"offers":{"@type":"Offer","price":"4.9","priceCurrency":"EUR","url":"https://boisroyal.net/produit-charbon-de-bois-petit-sac-3-kg.html"}}</script>
 </head>
 
 <body data-product-slug="charbon-de-bois-petit-sac-3-kg">
@@ -521,7 +520,7 @@
             <button class="add-button" id="addButton" type="button" data-page-text="addCart">
               Ajouter au panier
             </button>
-            <a href="devis.html" class="quote-button" data-page-text="askQuote">
+            <a href="devis.html" id="quoteButton" class="quote-button" data-page-text="askQuote">
               Demander un devis →
             </a>
           </div>
@@ -1607,7 +1606,11 @@ async function applyProductDescription() {
 
     document.getElementById("addButton")
       .addEventListener("click", addToCart);
-
+document.getElementById("quoteButton")
+  .addEventListener("click", event => {
+    event.preventDefault();
+    addToCart();
+  });
     document.getElementById("reviewForm")
       .addEventListener("submit", submitReview);
 

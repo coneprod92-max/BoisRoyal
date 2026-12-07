@@ -458,7 +458,6 @@
       .language-select { max-width: 115px; }
     }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Bois de chauffage — lot familial","description":"Lot familial de bois de chauffage au format 40 L, idéal pour constituer une réserve.","sku":"bois-de-chauffage-lot-familial-40-l","brand":{"@type":"Brand","name":"BoisRoyal"},"url":"https://boisroyal.net/produit-bois-de-chauffage-lot-familial-40-l.html","image":["https://evvblxiitorfdniqmqcf.supabase.co/storage/v1/object/public/boisroyal-products/products/bois-de-chauffage-lot-familial-1796397455228-tuh0l704bx9.jpg"],"offers":{"@type":"Offer","price":"20.9","priceCurrency":"EUR","url":"https://boisroyal.net/produit-bois-de-chauffage-lot-familial-40-l.html"}}</script>
 </head>
 
 <body data-product-slug="bois-de-chauffage-lot-familial-40-l">
@@ -521,7 +520,7 @@
             <button class="add-button" id="addButton" type="button" data-page-text="addCart">
               Ajouter au panier
             </button>
-            <a href="devis.html" class="quote-button" data-page-text="askQuote">
+            <a href="devis.html" id="quoteButton" class="quote-button" data-page-text="askQuote">
               Demander un devis →
             </a>
           </div>
@@ -1607,7 +1606,11 @@ async function applyProductDescription() {
 
     document.getElementById("addButton")
       .addEventListener("click", addToCart);
-
+document.getElementById("quoteButton")
+  .addEventListener("click", event => {
+    event.preventDefault();
+    addToCart();
+  });
     document.getElementById("reviewForm")
       .addEventListener("submit", submitReview);
 

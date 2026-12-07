@@ -458,7 +458,6 @@
       .language-select { max-width: 115px; }
     }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"bois de chauffage châtaignier bien sec 1 m","description":"bois de chauffage châtaignier bien sec,1m Pour foyer fermé.50€ le stère. Possibilité de livraison avec un supplément de prix en fonction du kilométrage. Où a prendre sur place accès facile. Lieu où se trouve: Burgnac, FR, Lieu de livraison: FR, Numéro de l'objet: 800675092333 Condition: NeufType: Bois de chauffageMarque: - Sans marque/Générique -","sku":"bois-de-chauffage-chataignier-bien-sec-1-m","brand":{"@type":"Brand","name":"BoisRoyal"},"url":"https://boisroyal.net/produit-bois-de-chauffage-chataignier-bien-sec-1-m.html","image":["https://evvblxiitorfdniqmqcf.supabase.co/storage/v1/object/public/boisroyal-products/products/bois-de-chauffage-chataignier-bien-sec-1-m-1795444391181-4j2veqn1af4.webp"],"offers":{"@type":"Offer","price":"50","priceCurrency":"EUR","url":"https://boisroyal.net/produit-bois-de-chauffage-chataignier-bien-sec-1-m.html"}}</script>
 </head>
 
 <body data-product-slug="bois-de-chauffage-chataignier-bien-sec-1-m">
@@ -521,7 +520,7 @@
             <button class="add-button" id="addButton" type="button" data-page-text="addCart">
               Ajouter au panier
             </button>
-            <a href="devis.html" class="quote-button" data-page-text="askQuote">
+            <a href="devis.html" id="quoteButton" class="quote-button" data-page-text="askQuote">
               Demander un devis →
             </a>
           </div>
@@ -1607,7 +1606,11 @@ async function applyProductDescription() {
 
     document.getElementById("addButton")
       .addEventListener("click", addToCart);
-
+document.getElementById("quoteButton")
+  .addEventListener("click", event => {
+    event.preventDefault();
+    addToCart();
+  });
     document.getElementById("reviewForm")
       .addEventListener("submit", submitReview);
 

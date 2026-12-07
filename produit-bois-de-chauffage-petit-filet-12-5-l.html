@@ -458,7 +458,6 @@
       .language-select { max-width: 115px; }
     }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Bois de chauffage — petit filet","description":"Filet de bois de chauffage au format 12,5 L, pratique pour les besoins du quotidien.","sku":"bois-de-chauffage-petit-filet-12-5-l","brand":{"@type":"Brand","name":"BoisRoyal"},"url":"https://boisroyal.net/produit-bois-de-chauffage-petit-filet-12-5-l.html","image":["https://evvblxiitorfdniqmqcf.supabase.co/storage/v1/object/public/boisroyal-products/products/bois-de-chauffage-petit-filet-1796397479899-5k6jqy8moph.jpg"],"offers":{"@type":"Offer","price":"6.9","priceCurrency":"EUR","url":"https://boisroyal.net/produit-bois-de-chauffage-petit-filet-12-5-l.html"}}</script>
 </head>
 
 <body data-product-slug="bois-de-chauffage-petit-filet-12-5-l">
@@ -521,7 +520,7 @@
             <button class="add-button" id="addButton" type="button" data-page-text="addCart">
               Ajouter au panier
             </button>
-            <a href="devis.html" class="quote-button" data-page-text="askQuote">
+            <a href="devis.html" id="quoteButton" class="quote-button" data-page-text="askQuote">
               Demander un devis →
             </a>
           </div>
@@ -1607,7 +1606,11 @@ async function applyProductDescription() {
 
     document.getElementById("addButton")
       .addEventListener("click", addToCart);
-
+document.getElementById("quoteButton")
+  .addEventListener("click", event => {
+    event.preventDefault();
+    addToCart();
+  });
     document.getElementById("reviewForm")
       .addEventListener("submit", submitReview);
 

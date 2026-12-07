@@ -458,7 +458,6 @@
       .language-select { max-width: 115px; }
     }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Bois de chauffage 25 cm - étuvé - chêne, charme, hêtre","description":"Bois de chauffage 25 cm - étuvé - 1,90 stères - chêne, charme, hêtre À partir de 312,00 €","sku":"bois-de-chauffage-25-cm-etuve-chene-charme-hetre","brand":{"@type":"Brand","name":"BoisRoyal"},"url":"https://boisroyal.net/produit-bois-de-chauffage-25-cm-etuve-chene-charme-hetre.html","image":["https://evvblxiitorfdniqmqcf.supabase.co/storage/v1/object/public/boisroyal-products/products/bois-de-chauffage-25-cm-etuve-chene-charme-hetre-1795680244191-qpuh9ib9qaf.jpg"],"offers":{"@type":"Offer","price":"312","priceCurrency":"EUR","url":"https://boisroyal.net/produit-bois-de-chauffage-25-cm-etuve-chene-charme-hetre.html"}}</script>
 </head>
 
 <body data-product-slug="bois-de-chauffage-25-cm-etuve-chene-charme-hetre">
@@ -521,7 +520,7 @@
             <button class="add-button" id="addButton" type="button" data-page-text="addCart">
               Ajouter au panier
             </button>
-            <a href="devis.html" class="quote-button" data-page-text="askQuote">
+            <a href="devis.html" id="quoteButton" class="quote-button" data-page-text="askQuote">
               Demander un devis →
             </a>
           </div>
@@ -1607,7 +1606,11 @@ async function applyProductDescription() {
 
     document.getElementById("addButton")
       .addEventListener("click", addToCart);
-
+document.getElementById("quoteButton")
+  .addEventListener("click", event => {
+    event.preventDefault();
+    addToCart();
+  });
     document.getElementById("reviewForm")
       .addEventListener("submit", submitReview);
 
