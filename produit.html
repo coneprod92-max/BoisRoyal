@@ -519,7 +519,7 @@
             <button class="add-button" id="addButton" type="button" data-page-text="addCart">
               Ajouter au panier
             </button>
-            <a href="devis.html" class="quote-button" data-page-text="askQuote">
+            <a href="devis.html" id="quoteButton" class="quote-button" data-page-text="askQuote">
               Demander un devis →
             </a>
           </div>
@@ -1605,7 +1605,11 @@ async function applyProductDescription() {
 
     document.getElementById("addButton")
       .addEventListener("click", addToCart);
-
+document.getElementById("quoteButton")
+  .addEventListener("click", event => {
+    event.preventDefault();
+    addToCart();
+  });
     document.getElementById("reviewForm")
       .addEventListener("submit", submitReview);
 
