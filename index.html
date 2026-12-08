@@ -1131,34 +1131,34 @@
           <h2>Le bon combustible. Le bon format.</h2>
           <p>Des petits formats pratiques aux commandes plus importantes, trouvez le produit qui répond à votre besoin.</p>
         </div>
-        <div class="category-grid">
-          <a class="category cat-filet" href="bois-de-chauffage.html" data-category-link="bois">
-            <div class="category-content">
-              <span class="category-label">Pratique au quotidien</span>
-              <h3>Filets & petits formats</h3>
-              <p>Des formats faciles à transporter et à stocker.</p>
-              <span>Explorer les produits →</span>
-            </div>
-          </a>
-          <a class="category cat-buches" href="bois-de-chauffage.html" data-category-link="bois">
-            <div class="category-content">
-              <span class="category-label">Pour vos réserves</span>
-              <h3>Bûches & volumes</h3>
-              <p>Préparez votre stock selon vos besoins.</p>
-              <span>Explorer les produits →</span>
-            </div>
-          </a>
-          <a class="category cat-charbon" href="bois-de-chauffage.html" data-category-link="bois">
-            <div class="category-content">
-              <span class="category-label">Cuisson & braises</span>
-              <h3>Charbon</h3>
-              <p>Découvrez les conditionnements disponibles.</p>
-              <span>Explorer les produits →</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
+       <div class="category-grid">
+  <a class="category cat-filet" href="index.html?filtre=filets#produits" data-category-link="filets">
+    <div class="category-content">
+      <span class="category-label">Pratique au quotidien</span>
+      <h3>Filets & petits formats</h3>
+      <p>Des formats faciles à transporter et à stocker.</p>
+      <span>Explorer les produits →</span>
+    </div>
+  </a>
+
+  <a class="category cat-buches" href="index.html?filtre=buches#produits" data-category-link="buches">
+    <div class="category-content">
+      <span class="category-label">Pour vos réserves</span>
+      <h3>Bûches & volumes</h3>
+      <p>Préparez votre stock selon vos besoins.</p>
+      <span>Explorer les produits →</span>
+    </div>
+  </a>
+
+  <a class="category cat-charbon" href="index.html?filtre=charbon#produits" data-category-link="charbon">
+    <div class="category-content">
+      <span class="category-label">Cuisson & braises</span>
+      <h3>Charbon</h3>
+      <p>Découvrez les conditionnements disponibles.</p>
+      <span>Explorer les produits →</span>
+    </div>
+  </a>
+</div>
 
     <section class="section soft" id="produits">
       <div class="container">
@@ -1601,7 +1601,17 @@
     ];
 
     let products=[];
-    let filter="tous";
+    const requestedFilter = new URLSearchParams(window.location.search).get("filtre");
+
+let filter = ["filets", "buches", "charbon", "bois"].includes(requestedFilter)
+  ? requestedFilter
+  : "tous";
+
+const activeFilter = ["filets", "buches"].includes(filter) ? "bois" : filter;
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.classList.toggle("active", button.dataset.filter === activeFilter);
+});
     let cart=readCart();
 
     function readCart(){
@@ -1650,10 +1660,23 @@
       const tr=(key,fallback)=>i18n?i18n.t(key,fallback):fallback;
       const q=document.getElementById("productSearch").value.trim().toLowerCase();
 
-      const list=products.filter(p=>
-        (filter==="tous"||category(p)===filter)&&
-        [p.name,p.description,p.category,p.unit].join(" ").toLowerCase().includes(q)
-      );
+     const list = products.filter(p => {
+  const text = [p.name, p.description, p.category, p.unit]
+    .join(" ")
+    .toLowerCase();
+
+  const isCharcoal = category(p) === "charbon";
+  const isFilet = /filet|petit format|12[,.]?5\s*l/.test(text);
+
+  const matchesCategory =
+    filter === "tous" ||
+    (filter === "bois" && !isCharcoal) ||
+    (filter === "charbon" && isCharcoal) ||
+    (filter === "filets" && !isCharcoal && isFilet) ||
+    (filter === "buches" && !isCharcoal && !isFilet);
+
+  return matchesCategory && text.includes(q);
+});
 
       const grid=document.getElementById("productGrid");
       const error=document.getElementById("catalogError");
