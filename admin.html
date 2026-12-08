@@ -266,6 +266,54 @@ margin: 12px 0 16px;
 .section-title h2 { font-size: 1.12rem; }
 th, td { padding: 11px 9px; }
 }
+
+/* Refonte premium BoisRoyal — administration */
+:root{--nav:#2b1d17;--nav-soft:#493126;--cream:#f4ebdd;--orange-soft:#fff1e6}
+body{background:#f5f1eb}
+.wrap{width:min(1600px,calc(100% - 28px));padding:14px 0 50px}
+#adminView{display:block}
+.admin-layout{display:grid;grid-template-columns:248px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{position:sticky;top:14px;min-height:calc(100vh - 28px);padding:22px 15px;background:var(--nav);color:#fff8ef;border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.brand{padding:5px 10px 22px;border-bottom:1px solid rgba(255,255,255,.13);margin-bottom:18px}
+.brand strong{font:700 1.55rem Georgia,serif;letter-spacing:-.04em}.brand strong span{color:#f2a06e}
+.brand small{display:block;color:#d8c9ba;margin-top:5px;font-size:.76rem}
+.nav-label{padding:10px 11px 6px;color:#bba99a;text-transform:uppercase;font-size:.66rem;font-weight:800;letter-spacing:.1em}
+.side-link{display:flex;align-items:center;gap:11px;padding:11px 12px;margin:3px 0;border-radius:10px;color:#f5eade;text-decoration:none;font-size:.88rem;font-weight:650;transition:.15s}
+.side-link:hover,.side-link.active{background:rgba(255,255,255,.12);color:#fff;transform:none}
+.side-link .ico{width:20px;text-align:center;color:#f2a06e;font-size:1rem}
+.sidebar-bottom{margin-top:auto;padding:16px 10px 2px;border-top:1px solid rgba(255,255,255,.13);color:#c9b9aa;font-size:.75rem}
+.admin-main{min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);margin-bottom:20px}
+.topbar h1{font-size:1.55rem;margin:0}.topbar p{margin:4px 0 0;color:var(--muted);font-size:.82rem}
+.topbar-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.eyebrow{color:var(--orange-dark);font-size:.7rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px 18px;box-shadow:0 7px 22px rgba(48,34,27,.045);min-width:0}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.76rem;font-weight:700;gap:8px}
+.kpi-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--orange-soft);color:var(--orange-dark);font-size:1rem}
+.kpi strong{display:block;color:var(--brown);font:700 1.8rem Georgia,serif;margin-top:10px;line-height:1.1}
+.kpi small{display:block;color:var(--muted);font-size:.72rem;margin-top:6px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:20px;scroll-margin-top:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.panel-head h2{margin:0;font-size:1.16rem}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:.8rem}
+.panel .section-title{margin:0 0 14px}.panel .section-title h2{font-size:1.16rem}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.quick-card{border:1px solid var(--line);background:#fffdf9;border-radius:13px;padding:16px}
+.quick-card h3{font-size:.95rem;margin:0 0 5px}.quick-card p{font-size:.8rem;color:var(--muted);margin:0 0 12px}
+.quote-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.tabs{display:flex;gap:6px;padding:4px;background:#f4efe8;border-radius:10px}
+.tabs button{border:0;background:transparent;padding:8px 12px;font-size:.78rem;box-shadow:none}
+.tabs button.active{background:#fff;color:var(--orange-dark);box-shadow:0 2px 7px rgba(48,34,27,.1)}
+.search-input{max-width:310px}
+.table-card{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tag.archive{background:#f0e9df;color:#6b5b4e;border-color:#e1d5c7}
+.danger{color:#9e3429}
+.mobile-nav{display:none}
+#editor{margin-top:0!important}
+.notice{margin:12px 0 16px}
+@media(max-width:1050px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-layout{grid-template-columns:210px minmax(0,1fr)}.sidebar{padding:18px 11px}}
+@media(max-width:760px){.wrap{width:calc(100% - 16px);padding-top:8px}.admin-layout{display:block}.sidebar{position:static;min-height:0;margin-bottom:12px;padding:12px;border-radius:14px}.brand{padding:2px 8px 10px;margin-bottom:8px}.brand strong{font-size:1.25rem}.brand small,.nav-label,.sidebar-bottom{display:none}.sidebar nav{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}.side-link{white-space:nowrap;margin:0;padding:9px 10px;font-size:.77rem}.side-link .ico{width:auto}.topbar{padding:15px;border-radius:14px}.topbar h1{font-size:1.25rem}.kpi-grid{gap:8px}.kpi{padding:13px}.kpi strong{font-size:1.5rem}.kpi-top{font-size:.68rem}.panel{padding:14px}.quick-grid{grid-template-columns:1fr}.quote-toolbar{align-items:stretch}.search-input{max-width:none}.tabs{width:100%;justify-content:space-between}.tabs button{flex:1;padding:8px 5px}.actions button{font-size:.72rem}}
+
 </style>
 </head>
 <body>
@@ -308,144 +356,87 @@ Mot de passe oublié ?
 </section>
 
 <section id="adminView" class="hidden">
-<div class="bar">
-<div>
-<h1>Bois<span>Royal</span> · Administration</h1>
-<div style="color:var(--muted);font-size:.85rem">
-Gestion du catalogue et des demandes clients
-</div>
-</div>
-<div class="actions">
-<button class="primary" id="newBtn">+ Nouveau produit</button>
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="brand"><strong>Bois<span>Royal</span></strong><small>Espace d'administration</small></div>
+    <div class="nav-label">Espace de travail</div>
+    <nav>
+      <a class="side-link active" href="#dashboard"><span class="ico">▦</span>Vue d'ensemble</a>
+      <a class="side-link" href="#quotes"><span class="ico">▤</span>Demandes de devis</a>
+      <a class="side-link" href="#clients"><span class="ico">♙</span>Clients</a>
+      <a class="side-link" href="#catalogue"><span class="ico">▣</span>Catalogue</a>
+      <a class="side-link" href="#reviewsAdmin"><span class="ico">☆</span>Avis clients</a>
+    </nav>
+    <div class="sidebar-bottom">BoisRoyal · Gestion commerciale<br>Version administration</div>
+  </aside>
+  <main class="admin-main">
+    <header class="topbar">
+      <div><div class="eyebrow">Tableau de bord</div><h1>Bonjour, bienvenue 👋</h1><p>Retrouve ici l'activité de ta boutique BoisRoyal.</p></div>
+      <div class="topbar-actions">
+        <button class="primary" id="newBtn">＋ Nouveau produit</button>
+        <a href="admin-devis.html"><button type="button">Gestion des devis</button></a>
+        <a href="index.html"><button type="button">Voir le site ↗</button></a>
+        <button id="logoutBtn">Déconnexion</button>
+      </div>
+    </header>
 
-<a href="admin-devis.html">
-<button type="button">Gestion des devis</button>
-</a>
+    <section id="dashboard" class="kpi-grid" aria-label="Indicateurs clés">
+      <article class="kpi"><div class="kpi-top"><span>Demandes reçues</span><span class="kpi-icon">▤</span></div><strong id="statTotalQuotes">—</strong><small>Toutes les demandes enregistrées</small></article>
+      <article class="kpi"><div class="kpi-top"><span>À traiter</span><span class="kpi-icon">◷</span></div><strong id="statPendingQuotes">—</strong><small>Nouvelles demandes en attente</small></article>
+      <article class="kpi"><div class="kpi-top"><span>Clients</span><span class="kpi-icon">♙</span></div><strong id="statClients">—</strong><small>Clients distincts identifiés</small></article>
+      <article class="kpi"><div class="kpi-top"><span>Produits actifs</span><span class="kpi-icon">▣</span></div><strong id="statProducts">—</strong><small>Produits visibles sur le site</small></article>
+    </section>
 
-<a href="index.html">
-<button type="button">Voir le site</button>
-</a>
+    <section class="panel" id="quickActions">
+      <div class="panel-head"><div><h2>Accès rapide</h2><p>Les actions les plus utiles au quotidien.</p></div></div>
+      <div class="quick-grid">
+        <div class="quick-card"><h3>Suivre les demandes</h3><p>Consulte les nouvelles demandes, mets à jour leur statut et retrouve les anciennes dans les archives.</p><a href="#quotes"><button type="button">Ouvrir les demandes</button></a></div>
+        <div class="quick-card"><h3>Gérer le catalogue</h3><p>Ajoute un produit, ajuste son prix, son stock ou sa visibilité.</p><button type="button" id="quickNewProduct">Ajouter un produit</button></div>
+      </div>
+    </section>
 
-<button id="logoutBtn">Déconnexion</button>
-</div>
-</div>
+    <section class="panel" id="catalogue">
+      <div class="panel-head"><div><h2>Catalogue des produits</h2><p>Gestion des produits, des prix et des stocks.</p></div><button type="button" id="refreshProductsBtn">Actualiser</button></div>
+      <div class="msg" id="listMsg" role="status"></div>
+      <div class="scroll table-card"><table><thead><tr><th>Produit</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="rows"><tr><td colspan="6">Chargement des produits…</td></tr></tbody></table></div>
+    </section>
 
-<div class="section-title">
-<h2>Catalogue des produits</h2>
-<button type="button" id="refreshProductsBtn">Actualiser</button>
-</div>
-<div class="msg" id="listMsg" role="status"></div>
-<div class="card scroll">
-<table>
-<thead>
-<tr>
-<th>Produit</th>
-<th>Catégorie</th>
-<th>Prix</th>
-<th>Stock</th>
-<th>Statut</th>
-<th>Actions</th>
-</tr>
-</thead>
-<tbody id="rows">
-<tr><td colspan="6">Chargement des produits…</td></tr>
-</tbody>
-</table>
-</div>
+    <section class="panel hidden" id="editor">
+      <h2 id="editorTitle">Nouveau produit</h2>
+      <form id="productForm">
+        <div class="grid2"><div><label for="f_name">Nom du produit</label><input id="f_name" required maxlength="120"></div><div><label for="f_slug">Identifiant (slug)</label><input id="f_slug" maxlength="120" placeholder="Auto si vide"></div><div><label for="f_category">Catégorie</label><select id="f_category"><option value="bois_chauffage">Bois de chauffage</option><option value="charbon">Charbon de bois</option></select></div><div><label for="f_unit">Format / unité</label><input id="f_unit" maxlength="120" placeholder="Ex. filet, sac, stère"></div><div><label for="f_price">Prix (€)</label><input id="f_price" inputmode="decimal" required placeholder="6,90"></div><div><label for="f_stock">Stock</label><input id="f_stock" type="number" min="0" step="1" value="0"></div></div>
+        <label for="f_image">Image (chemin ou URL)</label><input id="f_image" maxlength="500" placeholder="images/produit.webp">
+        <label for="f_image_file">Ou choisir une photo depuis ton appareil</label><input id="f_image_file" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+        <div id="imagePreviewWrap" class="hidden" style="margin-top:12px"><img id="imagePreview" alt="Aperçu de l'image du produit" style="display:block;width:100%;max-width:260px;max-height:190px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#FBF8F2"><small id="imagePreviewLabel" style="display:block;margin-top:6px;color:var(--muted)"></small></div>
+        <small style="display:block;color:var(--muted);margin-top:6px">JPG, PNG, WEBP ou GIF · 5 Mo maximum. La photo sera envoyée automatiquement lors de l'enregistrement.</small>
+        <label for="f_desc">Description</label><textarea id="f_desc" maxlength="600"></textarea>
+        <label class="row-check"><input type="checkbox" id="f_active" checked>Visible sur le site</label>
+        <div class="actions" style="margin-top:18px"><button class="primary" type="submit" id="saveProductBtn">Enregistrer</button><button type="button" id="cancelBtn">Annuler</button></div><div class="msg" id="formMsg" role="status"></div>
+      </form>
+    </section>
 
-<div class="card hidden" id="editor" style="margin-top:20px">
-<h2 id="editorTitle">Nouveau produit</h2>
-<form id="productForm">
-<div class="grid2">
-<div>
-<label for="f_name">Nom du produit</label>
-<input id="f_name" required maxlength="120">
-</div>
-<div>
-<label for="f_slug">Identifiant (slug)</label>
-<input id="f_slug" maxlength="120" placeholder="Auto si vide">
-</div>
-<div>
-<label for="f_category">Catégorie</label>
-<select id="f_category">
-<option value="bois_chauffage">Bois de chauffage</option>
-<option value="charbon">Charbon de bois</option>
-</select>
-</div>
-<div>
-<label for="f_unit">Format / unité</label>
-<input id="f_unit" maxlength="120" placeholder="Ex. filet, sac, stère">
-</div>
-<div>
-<label for="f_price">Prix (€)</label>
-<input id="f_price" inputmode="decimal" required placeholder="6,90">
-</div>
-<div>
-<label for="f_stock">Stock</label>
-<input id="f_stock" type="number" min="0" step="1" value="0">
-</div>
-</div>
-<label for="f_image">Image (chemin ou URL)</label>
-<input id="f_image" maxlength="500" placeholder="images/produit.webp">
-<label for="f_image_file">Ou choisir une photo depuis ton appareil</label>
-<input id="f_image_file" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
-<div id="imagePreviewWrap" class="hidden" style="margin-top:12px">
-  <img id="imagePreview" alt="AperÃ§u de lâ€™image du produit" style="display:block;width:100%;max-width:260px;max-height:190px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#FBF8F2">
-  <small id="imagePreviewLabel" style="display:block;margin-top:6px;color:var(--muted)"></small>
-</div>
-<small style="display:block;color:var(--muted);margin-top:6px">JPG, PNG, WEBP ou GIF Â· 5 Mo maximum. La photo sera envoyÃ©e automatiquement lors de lâ€™enregistrement.</small>
-<label for="f_desc">Description</label>
-<textarea id="f_desc" maxlength="600"></textarea>
-<label class="row-check">
-<input type="checkbox" id="f_active" checked>
-Visible sur le site
-</label>
-<div class="actions" style="margin-top:18px">
-<button class="primary" type="submit" id="saveProductBtn">
-Enregistrer
-</button>
-<button type="button" id="cancelBtn">Annuler</button>
-</div>
-<div class="msg" id="formMsg" role="status"></div>
-</form>
-</div>
+    <section class="panel" id="quotes">
+      <div class="panel-head"><div><h2>Demandes de devis <span class="count" id="quoteCount">0</span></h2><p>Les demandes de plus de 30 jours sont automatiquement classées dans l’onglet Archives. Elles restent conservées dans la base de données.</p></div><button type="button" id="refreshQuotesBtn">Actualiser</button></div>
+      <div class="notice">Les demandes de devis sont des demandes de renseignements. Le prix définitif et les frais de livraison restent à confirmer avec le client. Aucun paiement n'est réalisé depuis cette section.</div>
+      <div class="quote-toolbar"><div class="tabs" role="tablist"><button type="button" class="active" id="activeQuotesTab" data-quote-view="active">Demandes actives</button><button type="button" id="archivedQuotesTab" data-quote-view="archived">Archives 30 j+</button></div><input class="search-input" id="quoteSearch" type="search" placeholder="Rechercher un client, une référence…" aria-label="Rechercher une demande"></div>
+      <div class="msg" id="quotesMsg" role="status" aria-live="polite"></div>
+      <div class="scroll table-card"><table><thead><tr><th>Référence / date</th><th>Client</th><th>Adresse de livraison</th><th>Produits demandés</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="quoteRows"><tr><td colspan="6">Chargement des demandes…</td></tr></tbody></table></div>
+    </section>
 
-<div class="section-title" id="quotes">
-<h2>Demandes de devis <span class="count" id="quoteCount">0</span></h2>
-<button type="button" id="refreshQuotesBtn">Actualiser les demandes</button>
+    <section class="panel" id="clients">
+      <div class="panel-head"><div><h2>Base clients <span class="count" id="clientCount">0</span></h2><p>Clients identifiés à partir des demandes de devis enregistrées.</p></div><button type="button" id="refreshClientsBtn">Actualiser</button></div>
+      <div class="msg" id="clientsMsg" role="status"></div>
+      <div class="scroll table-card"><table><thead><tr><th>Client</th><th>Contact</th><th>Ville / pays</th><th>Demandes</th><th>Dernière demande</th></tr></thead><tbody id="clientRows"><tr><td colspan="5" class="empty">Chargement des clients…</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel" id="reviewsAdmin">
+      <div class="panel-head"><div><h2>Avis clients <span class="count" id="adminReviewCount">0</span></h2><p>Modère les avis avant leur publication sur le site.</p></div><button type="button" id="refreshReviewsBtn">Actualiser</button></div>
+      <div class="notice">Les avis envoyés par les clients restent invisibles sur le site jusqu'à leur approbation. Vérifie le commentaire et la note avant de publier un avis.</div>
+      <div class="msg" id="reviewsAdminMsg" role="status" aria-live="polite"></div>
+      <div class="scroll table-card"><table><thead><tr><th>Produit</th><th>Client</th><th>Note</th><th>Commentaire</th><th>Date</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="adminReviewRows"><tr><td colspan="7" class="empty">Chargement des avis…</td></tr></tbody></table></div>
+    </section>
+  </main>
 </div>
-<div class="notice">
-Les demandes de devis sont des demandes de renseignements.
-Le prix définitif et les frais de livraison restent à confirmer avec le client.
-Aucun paiement n'est réalisé depuis cette section.
-</div>
-<div class="msg" id="quotesMsg" role="status" aria-live="polite"></div>
-<div class="card scroll">
-<table>
-<thead>
-<tr>
-<th>Référence / date</th>
-<th>Client</th>
-<th>Adresse de livraison</th>
-<th>Produits demandés</th>
-<th>Statut</th>
-</tr>
-</thead>
-<tbody id="quoteRows">
-<tr><td colspan="5">Chargement des demandes…</td></tr>
-</tbody>
-</table>
-</div>
-<div class="section-title" id="reviewsAdmin">
-<h2>Avis clients <span class="count" id="adminReviewCount">0</span></h2>
-<button type="button" id="refreshReviewsBtn">Actualiser les avis</button>
-</div>
-<div class="notice">Les avis envoyés par les clients restent invisibles sur le site jusqu'à leur approbation. Vérifie le commentaire et la note avant de publier un avis.</div>
-<div class="msg" id="reviewsAdminMsg" role="status" aria-live="polite"></div>
-<div class="card scroll"><table>
-<thead><tr><th>Produit</th><th>Client</th><th>Note</th><th>Commentaire</th><th>Date</th><th>Statut</th><th>Actions</th></tr></thead>
-<tbody id="adminReviewRows"><tr><td colspan="7" class="empty">Chargement des avis…</td></tr></tbody>
-</table></div>
 </section>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
@@ -481,7 +472,55 @@ const PRODUCT_COLS =
 'id,name,slug,category,description,price,unit,stock_quantity,is_active,image_url,created_at';
 let products = [];
 let editingId = null;
+
 let quoteRequestIds = new Set();
+let allQuoteRequests = [];
+let allQuoteItemsByOrder = {};
+let quoteView = 'active';
+const ARCHIVE_AFTER_DAYS = 30;
+function isArchivedQuote(order) {
+  const created = new Date(order.created_at).getTime();
+  return Number.isFinite(created) && (Date.now() - created) >= ARCHIVE_AFTER_DAYS * 86400000;
+}
+function updateDashboardStats() {
+  const total = allQuoteRequests.length;
+  const pending = allQuoteRequests.filter(order => !order.status || order.status === 'pending').length;
+  const customers = new Map();
+  allQuoteRequests.forEach(order => {
+    const key = String(order.customer_email || order.customer_phone || order.customer_name || order.id).trim().toLowerCase();
+    if (!customers.has(key)) customers.set(key, order);
+  });
+  $('statTotalQuotes').textContent = String(total);
+  $('statPendingQuotes').textContent = String(pending);
+  $('statClients').textContent = String(customers.size);
+  $('statProducts').textContent = String(products.filter(product => product.is_active).length);
+  $('clientCount').textContent = String(customers.size);
+}
+function renderClients() {
+  const grouped = new Map();
+  allQuoteRequests.forEach(order => {
+    const key = String(order.customer_email || order.customer_phone || order.customer_name || order.id).trim().toLowerCase();
+    if (!grouped.has(key)) grouped.set(key, { order, count: 0, latest: order });
+    const entry = grouped.get(key);
+    entry.count += 1;
+    if (new Date(order.created_at) > new Date(entry.latest.created_at)) entry.latest = order;
+  });
+  const clients = [...grouped.values()].sort((a,b) => new Date(b.latest.created_at) - new Date(a.latest.created_at));
+  $('clientCount').textContent = String(clients.length);
+  $('clientRows').innerHTML = clients.length ? clients.map(({order,count,latest}) => `
+    <tr><td><strong>${esc(order.customer_name || 'Client non renseigné')}</strong></td>
+    <td>${esc(order.customer_phone || 'Téléphone non renseigné')}${order.customer_email ? `<small>${esc(order.customer_email)}</small>` : ''}</td>
+    <td>${esc([latest.delivery_city, latest.delivery_country].filter(Boolean).join(', ') || 'Non renseignée')}</td>
+    <td><span class="tag">${count} demande(s)</span></td><td>${esc(formatDate(latest.created_at))}</td></tr>`).join('') : '<tr><td colspan="5" class="empty">Aucun client identifié pour le moment.</td></tr>';
+  say($('clientsMsg'), clients.length + ' client(s) identifié(s).', 'ok');
+}
+function setQuoteView(view) {
+  quoteView = view === 'archived' ? 'archived' : 'active';
+  $('activeQuotesTab').classList.toggle('active', quoteView === 'active');
+  $('archivedQuotesTab').classList.toggle('active', quoteView === 'archived');
+  renderQuoteRows();
+}
+
 function say(element, text, kind) {
 element.textContent = text || '';
 element.className = 'msg ' + (kind || '');
@@ -655,6 +694,7 @@ $('listMsg'),
 return;
 }
 products = data || [];
+updateDashboardStats();
 say($('listMsg'), '');
 $('rows').innerHTML = products.length
 ? products.map(product => `
@@ -748,7 +788,7 @@ function resetProductImagePicker(currentImageUrl = '') {
   if (currentImageUrl) {
     $('imagePreview').src = currentImageUrl;
     $('imagePreviewWrap').classList.remove('hidden');
-    $('imagePreviewLabel').textContent = 'Image actuellement enregistrÃ©e';
+    $('imagePreviewLabel').textContent = 'Image actuellement enregistrée';
   } else {
     $('imagePreview').removeAttribute('src');
     $('imagePreviewWrap').classList.add('hidden');
@@ -775,13 +815,13 @@ $('f_image_file').addEventListener('change', () => {
 
   if (!allowed.includes(file.type)) {
     $('f_image_file').value = '';
-    say($('formMsg'), 'Format non acceptÃ©. Choisis JPG, PNG, WEBP ou GIF.', 'err');
+    say($('formMsg'), 'Format non accepté. Choisis JPG, PNG, WEBP ou GIF.', 'err');
     return;
   }
 
   if (file.size > 5 * 1024 * 1024) {
     $('f_image_file').value = '';
-    say($('formMsg'), 'La photo dÃ©passe la limite de 5 Mo.', 'err');
+    say($('formMsg'), 'La photo dépasse la limite de 5 Mo.', 'err');
     return;
   }
 
@@ -801,7 +841,7 @@ $('f_image').addEventListener('change', () => {
   if (url) {
     $('imagePreview').src = url;
     $('imagePreviewWrap').classList.remove('hidden');
-    $('imagePreviewLabel').textContent = 'AperÃ§u de lâ€™image renseignÃ©e';
+    $('imagePreviewLabel').textContent = 'Aperçu de l’image renseignée';
   } else {
     $('imagePreview').removeAttribute('src');
     $('imagePreviewWrap').classList.add('hidden');
@@ -828,6 +868,8 @@ $('editor').classList.remove('hidden');
 $('editor').scrollIntoView({ behavior: 'smooth' });
 }
 $('newBtn').addEventListener('click', () => openEditor(null));
+$('quickNewProduct').addEventListener('click', () => openEditor(null));
+document.querySelectorAll('.side-link').forEach(link => link.addEventListener('click', () => { document.querySelectorAll('.side-link').forEach(item => item.classList.remove('active')); link.classList.add('active'); }));
 $('cancelBtn').addEventListener('click', () => {
 $('editor').classList.add('hidden');
 editingId = null;
@@ -860,7 +902,7 @@ if (selectedProductImage) {
   const extension = extensions[selectedProductImage.type];
 
   if (!extension || selectedProductImage.size > 5 * 1024 * 1024) {
-    say($('formMsg'), 'Photo invalide ou supÃ©rieure Ã  5 Mo.', 'err');
+   say($('formMsg'), 'Photo invalide ou supérieure à 5 Mo.', 'err');
     return;
   }
 
@@ -869,7 +911,7 @@ if (selectedProductImage) {
 
   const button = $('saveProductBtn');
   button.disabled = true;
-  say($('formMsg'), 'Envoi de la photo vers le stockageâ€¦');
+  say($('formMsg'), 'Envoi de la photo vers le stockage…');
 
   try {
     const { error: uploadError } = await db.storage
@@ -888,7 +930,7 @@ if (selectedProductImage) {
 
     imageUrl = publicData.publicUrl;
   } catch (error) {
-    say($('formMsg'), 'Erreur dâ€™envoi de la photo : ' + error.message, 'err');
+    say($('formMsg'), 'Erreur d’envoi de la photo : ' + error.message, 'err');
     button.disabled = false;
     return;
   }
@@ -939,158 +981,100 @@ cancelled: 'Annulée'
 };
 const quoteStatusOptions = Object.keys(quoteStatusLabels);
 async function loadQuoteRequests() {
-const tbody = $('quoteRows');
-const refreshButton = $('refreshQuotesBtn');
-refreshButton.disabled = true;
-tbody.innerHTML =
-'<tr><td colspan="5" class="empty">Chargement des demandes…</td></tr>';
-say($('quotesMsg'), 'Récupération des demandes de devis…');
-try {
-const { data: orders, error } = await db
-.from('br_orders')
-.select(`
-id,
-order_number,
-customer_name,
-customer_email,
-customer_phone,
-delivery_address,
-delivery_postal_code,
-delivery_city,
-delivery_country,
-delivery_notes,
-status,
-payment_provider,
-created_at
-`)
-.eq('payment_provider', 'quote_request')
-.order('created_at', { ascending: false });
-if (error) {
-tbody.innerHTML =
-'<tr><td colspan="5" class="empty">Erreur de chargement.</td></tr>';
-say(
-$('quotesMsg'),
-'Erreur Supabase : ' + error.message,
-'err'
-);
-return;
+  const tbody = $('quoteRows');
+  const refreshButton = $('refreshQuotesBtn');
+  refreshButton.disabled = true;
+  tbody.innerHTML = '<tr><td colspan="6" class="empty">Chargement des demandes…</td></tr>';
+  say($('quotesMsg'), 'Récupération des demandes de devis…');
+  try {
+    const { data: orders, error } = await db.from('br_orders').select(`
+      id, order_number, customer_name, customer_email, customer_phone,
+      delivery_address, delivery_postal_code, delivery_city, delivery_country,
+      delivery_notes, status, payment_provider, created_at
+    `).eq('payment_provider', 'quote_request').order('created_at', { ascending: false });
+    if (error) throw error;
+    allQuoteRequests = orders || [];
+    $('quoteCount').textContent = String(allQuoteRequests.length);
+    quoteRequestIds = new Set(allQuoteRequests.map(order => String(order.id)));
+    if (!allQuoteRequests.length) {
+      allQuoteItemsByOrder = {};
+      updateDashboardStats(); renderClients(); renderQuoteRows();
+      say($('quotesMsg'), 'Aucune demande trouvée.');
+      return;
+    }
+    const ids = allQuoteRequests.map(order => order.id);
+    const { data: items, error: itemsError } = await db.from('br_order_items')
+      .select('order_id,product_name,unit,quantity').in('order_id', ids);
+    if (itemsError) throw new Error('Les demandes sont chargées, mais les produits associés sont indisponibles : ' + itemsError.message);
+    allQuoteItemsByOrder = {};
+    (items || []).forEach(item => {
+      const key = String(item.order_id);
+      if (!allQuoteItemsByOrder[key]) allQuoteItemsByOrder[key] = [];
+      allQuoteItemsByOrder[key].push(item);
+    });
+    updateDashboardStats(); renderClients(); renderQuoteRows();
+    const archived = allQuoteRequests.filter(isArchivedQuote).length;
+    say($('quotesMsg'), `${allQuoteRequests.length} demande(s) chargée(s), dont ${archived} classée(s) dans les archives après 30 jours.`, 'ok');
+  } catch (error) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty">Impossible de charger les demandes.</td></tr>';
+    say($('quotesMsg'), 'Erreur Supabase : ' + error.message, 'err');
+  } finally { refreshButton.disabled = false; }
 }
-const requests = orders || [];
-$('quoteCount').textContent = String(requests.length);
-quoteRequestIds = new Set(requests.map(order => String(order.id)));
-if (requests.length === 0) {
-tbody.innerHTML =
-'<tr><td colspan="5" class="empty">Aucune demande de devis trouvée.</td></tr>';
-say(
-$('quotesMsg'),
-'Aucune demande trouvée. Utilise Actualiser pour vérifier à nouveau.'
-);
-return;
+function renderQuoteRows() {
+  const tbody = $('quoteRows');
+  const query = ($('quoteSearch')?.value || '').trim().toLowerCase();
+  const requests = allQuoteRequests.filter(order => {
+    const archived = isArchivedQuote(order);
+    if ((quoteView === 'archived') !== archived) return false;
+    if (!query) return true;
+    const searchable = [order.order_number, order.customer_name, order.customer_email, order.customer_phone, order.delivery_city, order.delivery_country].join(' ').toLowerCase();
+    return searchable.includes(query);
+  });
+  if (!requests.length) {
+    tbody.innerHTML = `<tr><td colspan="6" class="empty">${quoteView === 'archived' ? 'Aucune demande archivée.' : 'Aucune demande active.'}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = requests.map(order => {
+    const key = String(order.id);
+    const orderItems = allQuoteItemsByOrder[key] || [];
+    const status = quoteStatusOptions.includes(order.status) ? order.status : 'pending';
+    const productList = orderItems.length ? orderItems.map(item => `<div>${esc(item.product_name || 'Produit')} × ${esc(item.quantity)}${item.unit ? ' ' + esc(item.unit) : ''}</div>`).join('') : '<span>Détail des produits indisponible</span>';
+    const client = `<strong>${esc(order.customer_name || 'Client non renseigné')}</strong><small>${esc(order.customer_phone || 'Téléphone non renseigné')}</small>${order.customer_email ? `<small>${esc(order.customer_email)}</small>` : ''}`;
+    const address = `${esc(order.delivery_address || 'Adresse non renseignée')}<small>${esc(order.delivery_postal_code || '')} ${esc(order.delivery_city || '')}</small><small>${esc(order.delivery_country || '')}</small>${order.delivery_notes ? `<small>Instructions : ${esc(order.delivery_notes)}</small>` : ''}`;
+    const statusOptions = quoteStatusOptions.map(option => `<option value="${option}" ${option === status ? 'selected' : ''}>${quoteStatusLabels[option]}</option>`).join('');
+    return `<tr>
+      <td><strong>${esc(order.order_number || order.id)}</strong><small>${esc(formatDate(order.created_at))}</small>${isArchivedQuote(order) ? '<small><span class="tag archive">Archive · 30 j+</span></small>' : ''}</td>
+      <td class="quote-details">${client}</td><td class="quote-details">${address}</td>
+      <td class="quote-items">${productList}<small>Prix définitif et livraison à confirmer.</small></td>
+      <td><select class="status-select" data-quote-status="${esc(order.id)}" aria-label="Statut de la demande ${esc(order.order_number || order.id)}">${statusOptions}</select><small class="quote-status-note">${quoteStatusLabels[status]}</small></td>
+      <td><div class="actions"><button type="button" class="danger" data-delete-quote="${esc(order.id)}">Supprimer</button></div></td>
+    </tr>`;
+  }).join('');
 }
-const ids = requests.map(order => order.id);
-const { data: items, error: itemsError } = await db
-.from('br_order_items')
-.select('order_id,product_name,unit,quantity')
-.in('order_id', ids);
-if (itemsError) {
-tbody.innerHTML =
-'<tr><td colspan="5" class="empty">Les demandes sont présentes, mais leurs produits n’ont pas pu être chargés.</td></tr>';
-say(
-$('quotesMsg'),
-'Erreur lors de la lecture des produits : ' + itemsError.message,
-'err'
-);
-return;
-}
-const itemsByOrder = {};
-(items || []).forEach(item => {
-const key = String(item.order_id);
-if (!itemsByOrder[key]) {
-itemsByOrder[key] = [];
-}
-itemsByOrder[key].push(item);
+$('activeQuotesTab').addEventListener('click', () => setQuoteView('active'));
+$('archivedQuotesTab').addEventListener('click', () => setQuoteView('archived'));
+$('quoteSearch').addEventListener('input', renderQuoteRows);
+$('refreshClientsBtn').addEventListener('click', renderClients);
+$('quoteRows').addEventListener('click', async event => {
+  const button = event.target.closest('button[data-delete-quote]');
+  if (!button) return;
+  const orderId = button.dataset.deleteQuote;
+  const order = allQuoteRequests.find(item => String(item.id) === String(orderId));
+  if (!order || !quoteRequestIds.has(String(orderId))) { say($('quotesMsg'), 'Cette demande n’est pas valide.', 'err'); return; }
+  const ref = order.order_number || order.id;
+  if (!confirm(`Supprimer définitivement la demande ${ref} de ${order.customer_name || 'ce client'} ?\n\nCette action est irréversible. Les lignes de produits associées peuvent être supprimées automatiquement par la base.`)) return;
+  button.disabled = true;
+  say($('quotesMsg'), 'Suppression de la demande…');
+  try {
+    const { error } = await db.from('br_orders').delete().eq('id', orderId).eq('payment_provider', 'quote_request');
+    if (error) throw error;
+    say($('quotesMsg'), 'Demande supprimée.', 'ok');
+    await loadQuoteRequests();
+  } catch (error) {
+    say($('quotesMsg'), 'Suppression refusée par la base de données : ' + error.message + '. Si le message mentionne les permissions/RLS, une règle SQL administrateur devra être ajoutée avant d’activer cette action.', 'err');
+    button.disabled = false;
+  }
 });
-tbody.innerHTML = requests.map(order => {
-const key = String(order.id);
-const orderItems = itemsByOrder[key] || [];
-const status = quoteStatusOptions.includes(order.status)
-? order.status
-: 'pending';
-const productList = orderItems.length
-? orderItems.map(item => {
-const unit = item.unit
-? ' ' + esc(item.unit)
-: '';
-return '<div>' +
-esc(item.product_name || 'Produit') +
-' × ' + esc(item.quantity) +
-unit +
-'</div>';
-}).join('')
-: '<span>Détail des produits indisponible</span>';
-const client = `
-<strong>${esc(order.customer_name || 'Client non renseigné')}</strong>
-<small>${esc(order.customer_phone || 'Téléphone non renseigné')}</small>
-${order.customer_email
-? `<small>${esc(order.customer_email)}</small>`
-: ''}
-`;
-const address = `
-${esc(order.delivery_address || 'Adresse non renseignée')}
-<small>
-${esc(order.delivery_postal_code || '')}
-${esc(order.delivery_city || '')}
-</small>
-<small>${esc(order.delivery_country || '')}</small>
-${order.delivery_notes
-? `<small>Instructions : ${esc(order.delivery_notes)}</small>`
-: ''}
-`;
-const statusOptions = quoteStatusOptions.map(option => `
-<option value="${option}" ${option === status ? 'selected' : ''}>
-${quoteStatusLabels[option]}
-</option>
-`).join('');
-return `
-<tr>
-<td>
-<strong>${esc(order.order_number || order.id)}</strong>
-<small>${esc(formatDate(order.created_at))}</small>
-</td>
-<td class="quote-details">${client}</td>
-<td class="quote-details">${address}</td>
-<td class="quote-items">
-${productList}
-<small>Prix définitif et livraison à confirmer.</small>
-</td>
-<td>
-<select
-class="status-select"
-data-quote-status="${esc(order.id)}"
-aria-label="Statut de la demande ${esc(order.order_number || order.id)}"
->
-${statusOptions}
-</select>
-<small class="quote-status-note">
-${quoteStatusLabels[status]}
-</small>
-</td>
-</tr>
-`;
-}).join('');
-say(
-$('quotesMsg'),
-requests.length + ' demande(s) de devis chargée(s).',
-'ok'
-);
-} catch (error) {
-tbody.innerHTML =
-'<tr><td colspan="5" class="empty">Une erreur inattendue est survenue.</td></tr>';
-say($('quotesMsg'), error.message, 'err');
-} finally {
-refreshButton.disabled = false;
-}
-}
 $('refreshQuotesBtn').addEventListener('click', loadQuoteRequests);
 
 $('quoteRows').addEventListener('change', async event => {
@@ -1128,9 +1112,10 @@ await loadQuoteRequests();
 return;
 }
 const note = select.parentElement.querySelector('.quote-status-note');
-if (note) {
-note.textContent = quoteStatusLabels[newStatus];
-}
+if (note) note.textContent = quoteStatusLabels[newStatus];
+const changed = allQuoteRequests.find(order => String(order.id) === String(orderId));
+if (changed) changed.status = newStatus;
+updateDashboardStats();
 say($('quotesMsg'), 'Statut de la demande mis à jour.', 'ok');
 } catch (error) {
 say($('quotesMsg'), 'Erreur : ' + error.message, 'err');
