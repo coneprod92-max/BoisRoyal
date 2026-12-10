@@ -10,6 +10,7 @@
 
   function cleanToken(value, maxLength) {
     if (typeof value !== "string") return "";
+
     return value
       .trim()
       .toLowerCase()
@@ -60,13 +61,15 @@
   }
 
   function send(eventType, eventLabel = "") {
-    const payload = JSON.stringify({
+    const payload = {
       event_type: eventType,
       page_path: pagePath,
       event_label: eventLabel,
       source: source,
       campaign: campaign
-    });
+    };
+
+    console.info("[BoisRoyal Analytics] Envoi :", payload);
 
     fetch(ENDPOINT, {
       method: "POST",
@@ -77,16 +80,38 @@
       headers: {
         "Content-Type": "text/plain;charset=UTF-8"
       },
-      body: payload
-    }).catch(function () {
-      // Le site continue de fonctionner même si le suivi échoue.
-    });
+      body: JSON.stringify(payload)
+    })
+      .then(async function (response) {
+        const result = await response.text();
+
+        if (!response.ok) {
+          console.error(
+            "[BoisRoyal Analytics] Échec HTTP :",
+            response.status,
+            result
+          );
+          return;
+        }
+
+        console.info(
+          "[BoisRoyal Analytics] Événement enregistré :",
+          eventType,
+          result
+        );
+      })
+      .catch(function (error) {
+        console.error(
+          "[BoisRoyal Analytics] Erreur réseau :",
+          error
+        );
+      });
   }
 
-  // Une page vue à chaque chargement.
+  // Enregistrement d'une page vue.
   send("page_view");
 
-  // Suivi des clics sur les liens et les boutons.
+  // Enregistrement des clics sur les liens et boutons.
   document.addEventListener("click", function (event) {
     const element =
       event.target instanceof Element
@@ -104,8 +129,8 @@
     send("click", normalizeLabel(element));
   }, true);
 
-  // Compatibilité avec les anciennes pages du site.
-  // Aucun bandeau et aucun cookie ne sont créés.
+  // Compatibilité avec les anciennes pages.
+  // Aucun bandeau ni cookie n'est créé.
   window.BoisRoyalCookieConsent = {
     openSettings: function () {},
     getConsent: function () {
@@ -118,5 +143,7 @@
       return false;
     }
   };
+
+  console.info("[BoisRoyal Analytics] Script initialisé.");
 
 })();
