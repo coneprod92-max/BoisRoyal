@@ -750,8 +750,6 @@ loadAdminReviews()
 ]);
 
 await loadAnalytics();
-
-await loadAnalytics();
 }
 $('loginForm').addEventListener('submit', async event => {
 event.preventDefault();
@@ -1198,42 +1196,44 @@ async function loadAnalytics() {
       ? `${(quotes / views * 100).toFixed(2).replace('.', ',')} %`
       : '—';
 
-    function groupBy(key) {
-      const totals = new Map();
+    function groupBy(key, eventType) {
+  const totals = new Map();
 
-      events.forEach(item => {
-        if (!item.event_count) return;
-        const label = item[key] || 'Non renseigné';
-        totals.set(label, (totals.get(label) || 0) + Number(item.event_count));
-      });
+  events
+    .filter(item => item.event_type === eventType)
+    .forEach(item => {
+      if (!item.event_count) return;
 
-      return [...totals.entries()].sort((a, b) => b[1] - a[1]);
-    }
+      const label = item[key] || 'Non renseigné';
+      totals.set(label, (totals.get(label) || 0) + Number(item.event_count));
+    });
 
+  return [...totals.entries()].sort((a, b) => b[1] - a[1]);
+}
     renderAnalyticsList(
       'analyticsTopPages',
-      groupBy('page_path').filter(([path]) =>
+      groupBy('page_path', 'page_view').filter(([path]) =>
         events.some(item => item.event_type === 'page_view' && item.page_path === path)
       )
     );
 
     renderAnalyticsList(
       'analyticsSources',
-      groupBy('source').filter(([source]) =>
+      groupBy('source', 'page_view').filter(([source]) =>
         events.some(item => item.source === source && item.event_type === 'page_view')
       )
     );
 
     renderAnalyticsList(
       'analyticsTopClicks',
-      groupBy('event_label').filter(([label]) =>
+      groupBy('event_label', 'click').filter(([label]) =>
         events.some(item => item.event_type === 'click' && item.event_label === label)
       )
     );
 
     renderAnalyticsList(
       'analyticsCampaigns',
-      groupBy('campaign').filter(([campaign]) =>
+      groupBy('campaign', 'page_view').filter(([campaign]) =>
         campaign !== 'Non renseigné' &&
         events.some(item => item.event_type === 'page_view' && item.campaign === campaign)
       )
