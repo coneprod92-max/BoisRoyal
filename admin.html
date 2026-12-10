@@ -311,6 +311,45 @@ body{background:#f5f1eb}
 .mobile-nav{display:none}
 #editor{margin-top:0!important}
 .notice{margin:12px 0 16px}
+
+
+#trafficStats .kpi-grid {
+  margin-top: 16px;
+}
+
+#trafficStats .quick-grid {
+  margin-top: 16px;
+}
+
+#trafficStats .quick-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.analytics-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.analytics-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .8rem;
+}
+
+.analytics-list-item:last-child {
+  border-bottom: 0;
+}
+
+.analytics-list-item strong {
+  color: var(--orange-dark);
+  white-space: nowrap;
+}
 @media(max-width:1050px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-layout{grid-template-columns:210px minmax(0,1fr)}.sidebar{padding:18px 11px}}
 @media(max-width:760px){.wrap{width:calc(100% - 16px);padding-top:8px}.admin-layout{display:block}.sidebar{position:static;min-height:0;margin-bottom:12px;padding:12px;border-radius:14px}.brand{padding:2px 8px 10px;margin-bottom:8px}.brand strong{font-size:1.25rem}.brand small,.nav-label,.sidebar-bottom{display:none}.sidebar nav{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}.side-link{white-space:nowrap;margin:0;padding:9px 10px;font-size:.77rem}.side-link .ico{width:auto}.topbar{padding:15px;border-radius:14px}.topbar h1{font-size:1.25rem}.kpi-grid{gap:8px}.kpi{padding:13px}.kpi strong{font-size:1.5rem}.kpi-top{font-size:.68rem}.panel{padding:14px}.quick-grid{grid-template-columns:1fr}.quote-toolbar{align-items:stretch}.search-input{max-width:none}.tabs{width:100%;justify-content:space-between}.tabs button{flex:1;padding:8px 5px}.actions button{font-size:.72rem}}
 
@@ -364,6 +403,7 @@ Mot de passe oublié ?
       <a class="side-link active" href="#dashboard"><span class="ico">▦</span>Vue d'ensemble</a>
       <a class="side-link" href="#quotes"><span class="ico">▤</span>Demandes de devis</a>
       <a class="side-link" href="#clients"><span class="ico">♙</span>Clients</a>
+      <a class="side-link" href="#trafficStats"><span class="ico">▥</span>Statistiques</a>
       <a class="side-link" href="#catalogue"><span class="ico">▣</span>Catalogue</a>
       <a class="side-link" href="#reviewsAdmin"><span class="ico">☆</span>Avis clients</a>
     </nav>
@@ -388,6 +428,69 @@ Mot de passe oublié ?
     </section>
 
     <section class="panel" id="quickActions">
+
+<section class="panel" id="trafficStats">
+  <div class="panel-head">
+    <div>
+      <h2>Statistiques du site</h2>
+      <p>Suivi des visites, clics et sources de trafic.</p>
+    </div>
+    <div class="actions">
+      <select id="analyticsPeriod" aria-label="Période des statistiques">
+        <option value="7">7 derniers jours</option>
+        <option value="30" selected>30 derniers jours</option>
+      </select>
+      <button type="button" id="refreshAnalyticsBtn">Actualiser</button>
+    </div>
+  </div>
+
+  <div class="msg" id="analyticsMsg" role="status" aria-live="polite">
+    Chargement des statistiques…
+  </div>
+
+  <div class="kpi-grid">
+    <article class="kpi">
+      <div class="kpi-top"><span>Pages vues</span></div>
+      <strong id="analyticsViews">—</strong>
+      <small>Consultations des pages</small>
+    </article>
+    <article class="kpi">
+      <div class="kpi-top"><span>Clics</span></div>
+      <strong id="analyticsClicks">—</strong>
+      <small>Clics sur les liens et boutons</small>
+    </article>
+    <article class="kpi">
+      <div class="kpi-top"><span>Demandes de devis</span></div>
+      <strong id="analyticsQuotes">—</strong>
+      <small>Sur la période sélectionnée</small>
+    </article>
+    <article class="kpi">
+      <div class="kpi-top"><span>Taux de conversion</span></div>
+      <strong id="analyticsConversion">—</strong>
+      <small>Demandes / pages vues</small>
+    </article>
+  </div>
+
+  <div class="quick-grid">
+    <div class="quick-card">
+      <h3>Pages les plus consultées</h3>
+      <div id="analyticsTopPages">Chargement…</div>
+    </div>
+    <div class="quick-card">
+      <h3>Sources du trafic</h3>
+      <div id="analyticsSources">Chargement…</div>
+    </div>
+    <div class="quick-card">
+      <h3>Clics les plus fréquents</h3>
+      <div id="analyticsTopClicks">Chargement…</div>
+    </div>
+    <div class="quick-card">
+      <h3>Campagnes publicitaires</h3>
+      <div id="analyticsCampaigns">Chargement…</div>
+    </div>
+  </div>
+</section>
+
       <div class="panel-head"><div><h2>Accès rapide</h2><p>Les actions les plus utiles au quotidien.</p></div></div>
       <div class="quick-grid">
         <div class="quick-card"><h3>Suivre les demandes</h3><p>Consulte les nouvelles demandes, mets à jour leur statut et retrouve les anciennes dans les archives.</p><a href="#quotes"><button type="button">Ouvrir les demandes</button></a></div>
@@ -645,6 +748,10 @@ loadProducts(),
 loadQuoteRequests(),
 loadAdminReviews()
 ]);
+
+await loadAnalytics();
+
+await loadAnalytics();
 }
 $('loginForm').addEventListener('submit', async event => {
 event.preventDefault();
@@ -1020,6 +1127,133 @@ async function loadQuoteRequests() {
     say($('quotesMsg'), 'Erreur Supabase : ' + error.message, 'err');
   } finally { refreshButton.disabled = false; }
 }
+function analyticsDate(days) {
+  const date = new Date();
+  const start = new Date(Date.UTC(
+    date.getUTCFullYear(),
+    date.getUTCMonth(),
+    date.getUTCDate()
+  ));
+  start.setUTCDate(start.getUTCDate() - (days - 1));
+  return start.toISOString().slice(0, 10);
+}
+
+function renderAnalyticsList(elementId, entries) {
+  const target = $(elementId);
+  if (!target) return;
+
+  if (!entries.length) {
+    target.innerHTML = '<p class="empty">Aucune donnée pour le moment.</p>';
+    return;
+  }
+
+  target.innerHTML = `
+    <div class="analytics-list">
+      ${entries.slice(0, 6).map(([label, count]) => `
+        <div class="analytics-list-item">
+          <span>${esc(label || 'Non renseigné')}</span>
+          <strong>${Number(count).toLocaleString('fr-FR')}</strong>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+async function loadAnalytics() {
+  const refreshButton = $('refreshAnalyticsBtn');
+  const message = $('analyticsMsg');
+
+  if (refreshButton) refreshButton.disabled = true;
+  if (message) say(message, 'Chargement des statistiques…');
+
+  try {
+    const days = Number($('analyticsPeriod')?.value || 30);
+    const startDate = analyticsDate(days);
+
+    const { data, error } = await db
+      .from('br_analytics_daily')
+      .select('event_date,event_type,page_path,event_label,source,campaign,event_count')
+      .gte('event_date', startDate)
+      .order('event_date', { ascending: false });
+
+    if (error) throw error;
+
+    const events = data || [];
+    const views = events
+      .filter(item => item.event_type === 'page_view')
+      .reduce((sum, item) => sum + Number(item.event_count || 0), 0);
+
+    const clicks = events
+      .filter(item => item.event_type === 'click')
+      .reduce((sum, item) => sum + Number(item.event_count || 0), 0);
+
+    const quotes = allQuoteRequests.filter(order =>
+      order.created_at && order.created_at >= `${startDate}T00:00:00`
+    ).length;
+
+    $('analyticsViews').textContent = views.toLocaleString('fr-FR');
+    $('analyticsClicks').textContent = clicks.toLocaleString('fr-FR');
+    $('analyticsQuotes').textContent = quotes.toLocaleString('fr-FR');
+    $('analyticsConversion').textContent = views
+      ? `${(quotes / views * 100).toFixed(2).replace('.', ',')} %`
+      : '—';
+
+    function groupBy(key) {
+      const totals = new Map();
+
+      events.forEach(item => {
+        if (!item.event_count) return;
+        const label = item[key] || 'Non renseigné';
+        totals.set(label, (totals.get(label) || 0) + Number(item.event_count));
+      });
+
+      return [...totals.entries()].sort((a, b) => b[1] - a[1]);
+    }
+
+    renderAnalyticsList(
+      'analyticsTopPages',
+      groupBy('page_path').filter(([path]) =>
+        events.some(item => item.event_type === 'page_view' && item.page_path === path)
+      )
+    );
+
+    renderAnalyticsList(
+      'analyticsSources',
+      groupBy('source').filter(([source]) =>
+        events.some(item => item.source === source && item.event_type === 'page_view')
+      )
+    );
+
+    renderAnalyticsList(
+      'analyticsTopClicks',
+      groupBy('event_label').filter(([label]) =>
+        events.some(item => item.event_type === 'click' && item.event_label === label)
+      )
+    );
+
+    renderAnalyticsList(
+      'analyticsCampaigns',
+      groupBy('campaign').filter(([campaign]) =>
+        campaign !== 'Non renseigné' &&
+        events.some(item => item.event_type === 'page_view' && item.campaign === campaign)
+      )
+    );
+
+    if (message) {
+      say(message, events.length
+        ? `Statistiques actualisées · ${days} derniers jours.`
+        : 'Aucune donnée enregistrée pour cette période. Les statistiques commenceront après la mise en ligne du suivi.', 'ok');
+    }
+  } catch (error) {
+    console.error('Erreur statistiques :', error);
+    if (message) say(message, 'Impossible de charger les statistiques : ' + error.message, 'err');
+  } finally {
+    if (refreshButton) refreshButton.disabled = false;
+  }
+}
+
+$('refreshAnalyticsBtn')?.addEventListener('click', loadAnalytics);
+$('analyticsPeriod')?.addEventListener('change', loadAnalytics);
 function renderQuoteRows() {
   const tbody = $('quoteRows');
   const query = ($('quoteSearch')?.value || '').trim().toLowerCase();
